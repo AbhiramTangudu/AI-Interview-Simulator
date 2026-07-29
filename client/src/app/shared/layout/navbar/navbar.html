@@ -1,0 +1,101 @@
+<header
+  [ngClass]="isScrolled() ? 'bg-slate-950/80 border-slate-900 shadow-xl py-0' : 'bg-slate-950/20 border-transparent py-2'"
+  class="sticky top-0 z-50 w-full backdrop-blur-xl border-b transition-all duration-300"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div
+      [ngClass]="isScrolled() ? 'h-14' : 'h-20'"
+      class="flex items-center justify-between transition-all duration-300"
+    >
+      
+      <!-- Left: Logo Section -->
+      <a routerLink="/" (click)="closeMobileMenu()" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 via-cyan-500 to-purple-600 flex items-center justify-center font-extrabold text-white text-xl shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-all duration-300">
+          S
+        </div>
+        <div class="flex flex-col">
+          <span class="text-white font-extrabold text-lg tracking-wider bg-gradient-to-r from-white via-slate-100 to-slate-300 bg-clip-text group-hover:text-cyan-400 transition-colors duration-300">
+            Spirit AI
+          </span>
+          <span class="text-[9px] text-slate-400 font-semibold tracking-widest -mt-1 uppercase">
+            AI Interview Simulator
+          </span>
+        </div>
+      </a>
+
+      <!-- Center: Navigation Links (Desktop) -->
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="#hero" class="text-slate-300 hover:text-cyan-400 text-sm font-medium transition-colors duration-200 relative group py-2">
+          Home
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-cyan-400 group-hover:w-full transition-all duration-300"></span>
+        </a>
+        <a href="#features" class="text-slate-300 hover:text-cyan-400 text-sm font-medium transition-colors duration-200 relative group py-2">
+          Features
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-cyan-400 group-hover:w-full transition-all duration-300"></span>
+        </a>
+        <a href="#workflow" class="text-slate-300 hover:text-cyan-400 text-sm font-medium transition-colors duration-200 relative group py-2">
+          About
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-cyan-400 group-hover:w-full transition-all duration-300"></span>
+        </a>
+        <a href="#footer" class="text-slate-300 hover:text-cyan-400 text-sm font-medium transition-colors duration-200 relative group py-2">
+          Contact
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-cyan-400 group-hover:w-full transition-all duration-300"></span>
+        </a>
+      </nav>
+
+      <!-- Right: Buttons (Desktop) -->
+      <div class="hidden md:flex items-center gap-4">
+        <app-theme-toggle></app-theme-toggle>
+
+
+        <a routerLink="/login" class="px-5 py-2 rounded-xl text-cyan-400 border border-cyan-500/30 hover:border-cyan-400 hover:bg-cyan-500/10 active:scale-95 transition-all duration-300 text-sm font-semibold">
+          Login
+        </a>
+        <a routerLink="/register" class="relative overflow-hidden px-5 py-2 rounded-xl text-white font-semibold text-sm shadow-md shadow-cyan-500/10 hover:shadow-cyan-500/25 active:scale-95 transition-all duration-300 bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500">
+          Register
+        </a>
+      </div>
+
+      <!-- Hamburger Menu Button (Mobile) -->
+      <div class="flex md:hidden">
+        <button (click)="toggleMobileMenu()" type="button" class="text-slate-400 hover:text-white focus:outline-none p-2" aria-label="Toggle menu">
+          <i class="fa-solid" [ngClass]="isMobileMenuOpen ? 'fa-xmark text-xl' : 'fa-bars text-xl'"></i>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Mobile Menu Dropdown -->
+  <div *ngIf="isMobileMenuOpen" class="md:hidden border-t border-slate-900 bg-slate-950/95 backdrop-blur-xl absolute top-20 left-0 w-full shadow-2xl transition-all duration-300">
+    <div class="px-4 pt-4 pb-6 space-y-3">
+      <a href="#hero" (click)="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-300 hover:text-cyan-400 hover:bg-slate-900/50 transition-colors duration-200">
+        <i class="fa-solid fa-house mr-3 text-cyan-500/70"></i>Home
+      </a>
+      <a href="#features" (click)="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-300 hover:text-cyan-400 hover:bg-slate-900/50 transition-colors duration-200">
+        <i class="fa-solid fa-wand-magic-sparkles mr-3 text-cyan-500/70"></i>Features
+      </a>
+      <a href="#workflow" (click)="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-300 hover:text-cyan-400 hover:bg-slate-900/50 transition-colors duration-200">
+        <i class="fa-solid fa-circle-info mr-3 text-cyan-500/70"></i>About
+      </a>
+      <a href="#footer" (click)="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-300 hover:text-cyan-400 hover:bg-slate-900/50 transition-colors duration-200">
+        <i class="fa-solid fa-envelope mr-3 text-cyan-500/70"></i>Contact
+      </a>
+      
+      <div class="pt-4 border-t border-slate-900 flex flex-col gap-3">
+        <!-- Mobile Theme Toggle -->
+        <div class="flex justify-center py-1">
+          <app-theme-toggle></app-theme-toggle>
+        </div>
+
+
+        <a routerLink="/login" (click)="closeMobileMenu()" class="w-full text-center px-4 py-2.5 rounded-lg text-cyan-400 border border-cyan-500/30 hover:bg-cyan-500/10 transition-colors duration-200 font-medium">
+          Login
+        </a>
+        <a routerLink="/register" (click)="closeMobileMenu()" class="w-full text-center px-4 py-2.5 rounded-lg text-white bg-gradient-to-r from-cyan-500 to-purple-600 font-medium shadow-md shadow-cyan-500/10">
+          Register
+        </a>
+      </div>
+    </div>
+  </div>
+</header>

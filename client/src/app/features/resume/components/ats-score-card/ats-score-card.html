@@ -1,0 +1,103 @@
+<div class="p-6 rounded-2xl bg-gradient-to-br from-slate-900/95 via-slate-900/80 to-indigo-950/40 border border-slate-800/80 backdrop-blur-xl shadow-lg relative overflow-hidden space-y-6">
+  <!-- Glowing Background Orb -->
+  <div class="absolute -top-12 -left-12 w-36 h-36 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+  <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+    <!-- Left: Circular SVG Score Indicator -->
+    <div class="flex flex-col items-center justify-center relative z-10 flex-shrink-0">
+      <div class="relative w-36 h-36 flex items-center justify-center">
+        <!-- SVG Donut Ring -->
+        <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+          <!-- Background Track -->
+          <circle
+            cx="50"
+            cy="50"
+            r="42"
+            stroke="currentColor"
+            stroke-width="8"
+            class="text-slate-800"
+            fill="transparent"
+          />
+          <!-- Progress Meter -->
+          <circle
+            cx="50"
+            cy="50"
+            r="42"
+            stroke="url(#atsScoreGradient)"
+            stroke-width="8"
+            stroke-linecap="round"
+            class="transition-all duration-1000 ease-out"
+            fill="transparent"
+            stroke-dasharray="264"
+            [attr.stroke-dashoffset]="264 - (264 * (resumeService.atsScore().overall / 100))"
+          />
+          <defs>
+            <linearGradient id="atsScoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#06b6d4" />
+              <stop offset="50%" stop-color="#6366f1" />
+              <stop offset="100%" stop-color="#10b981" />
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <!-- Center Score Counter -->
+        <div class="absolute flex flex-col items-center justify-center text-center">
+          <span class="text-3xl font-extrabold text-white tracking-tight">
+            {{ resumeService.atsScore().overall }}%
+          </span>
+          <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">ATS Match</span>
+        </div>
+      </div>
+
+      <!-- Status Badge -->
+      <div class="mt-3.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-extrabold shadow-sm select-none">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+        <span>Excellent Resume</span>
+      </div>
+    </div>
+
+    <!-- Right: Stacked Segment Keyword Match Chart -->
+    <div class="flex-1 w-full space-y-4 relative z-10">
+      <div>
+        <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider">Keyword Match Index</h4>
+        <p class="text-[11px] text-slate-400 font-light">Comparison against targeted role keywords</p>
+      </div>
+
+      <!-- Stacked CSS Progress Bar -->
+      <div class="space-y-2">
+        <div class="w-full h-3.5 bg-slate-950 rounded-full overflow-hidden flex border border-slate-900">
+          <div class="bg-gradient-to-r from-cyan-500 to-indigo-500 h-full shadow-inner" style="width: 92%" title="Matched: 92%"></div>
+          <div class="bg-rose-500 h-full animate-pulse" style="width: 8%" title="Missing: 8%"></div>
+        </div>
+        
+        <div class="flex items-center justify-between text-[11px] font-semibold">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-cyan-500"></span>
+            <span class="text-slate-300">Matched Keywords: <strong class="text-white">92%</strong></span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+            <span class="text-slate-300">Missing Keywords: <strong class="text-white">8%</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Expanded ATS Breakdown Categories -->
+  <div class="pt-4 border-t border-slate-800/80 space-y-3 relative z-10">
+    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest block">Detailed Scoring Criteria</h4>
+    
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div *ngFor="let cat of animatedCategories" class="space-y-1.5 p-3 rounded-xl bg-slate-950/40 border border-slate-800/50">
+        <div class="flex justify-between text-[11px]">
+          <span class="text-slate-400 font-medium">{{ cat.name }}</span>
+          <span class="text-white font-bold">{{ cat.score }}%</span>
+        </div>
+        <div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden">
+          <div [class]="cat.color + ' h-full rounded-full transition-all duration-300'" [style.width.%]="cat.score"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

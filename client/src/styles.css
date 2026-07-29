@@ -1,0 +1,142 @@
+@import "tailwindcss";
+@import "@fortawesome/fontawesome-free/css/all.css";
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-slate-950: var(--bg-slate-950);
+  --color-slate-900: var(--bg-slate-900);
+  --color-slate-850: var(--bg-slate-850);
+  --color-slate-800: var(--border-slate-800);
+  --color-slate-700: var(--border-slate-700);
+  --color-slate-400: var(--text-slate-400);
+  --color-slate-300: var(--text-slate-300);
+  --color-slate-200: var(--text-slate-200);
+  --color-slate-100: var(--text-slate-100);
+  --color-white: var(--text-white);
+}
+
+:root {
+  /* Light Mode values */
+  --bg-slate-950: #f8fafc;
+  --bg-slate-900: #ffffff;
+  --bg-slate-850: #f1f5f9;
+  --bg-slate-800: #e2e8f0;
+  --border-slate-800: #cbd5e1;
+  --border-slate-700: #94a3b8;
+  --text-slate-400: #475569;
+  --text-slate-300: #334155;
+  --text-slate-200: #1e293b;
+  --text-slate-100: #0f172a;
+  --text-white: #000000;
+}
+
+.dark {
+  /* Dark Mode values */
+  --bg-slate-950: #020617;
+  --bg-slate-900: #0f172a;
+  --bg-slate-850: #1e293b;
+  --bg-slate-800: #334155;
+  --border-slate-800: #1e293b;
+  --border-slate-700: #334155;
+  --text-slate-400: #94a3b8;
+  --text-slate-300: #cbd5e1;
+  --text-slate-200: #e2e8f0;
+  --text-slate-100: #f8fafc;
+  --text-white: #ffffff;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+    background-color: var(--bg-slate-950);
+    color: var(--text-slate-100);
+    min-height: 100vh;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* Custom premium scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-slate-950);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--bg-slate-850);
+    border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--bg-slate-800);
+}
+
+/* View Transition Styles for theme diagonal curtain wipe reveal */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+  animation: 350ms cubic-bezier(0.76, 0, 0.24, 1) both fade-out;
+}
+::view-transition-new(root) {
+  z-index: 9999;
+  animation: 600ms cubic-bezier(0.76, 0, 0.24, 1) both curtain-wipe;
+}
+
+@keyframes fade-out {
+  from { opacity: 1; }
+  to { opacity: 0.85; }
+}
+
+@keyframes curtain-wipe {
+  from {
+    clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%);
+  }
+  to {
+    clip-path: polygon(-30% 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+/* Global Scroll Reveal Utilities */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(35px) scale(0.985);
+  filter: blur(10px);
+  transition: opacity 1200ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 1200ms cubic-bezier(0.16, 1, 0.3, 1),
+              filter 1200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-on-scroll.revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+}

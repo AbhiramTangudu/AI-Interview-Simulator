@@ -1,0 +1,100 @@
+<section class="relative py-20 md:py-24 overflow-hidden bg-slate-950">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+      <span class="inline-block text-xs font-bold uppercase tracking-widest bg-gradient-to-r from-purple-400 to-cyan-500 bg-clip-text text-transparent">
+        Targeted Practice
+      </span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+        Target Your Dream Company
+      </h2>
+      <div class="w-16 h-1 bg-gradient-to-r from-purple-500 to-cyan-600 mx-auto rounded-full mt-2"></div>
+      <p class="text-slate-400 text-base font-light">
+        Practice company-specific interview questions. Unlock simulation tracks specifically calibrated to their evaluation criteria.
+      </p>
+    </div>
+
+    <!-- Companies Grid -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+      <div *ngFor="let item of companies" 
+           [class]="'group relative bg-slate-900/35 backdrop-blur-sm border border-slate-900 rounded-2xl p-6 flex flex-col items-center justify-center gap-4 transition-all duration-300 hover:scale-[1.03] hover:-translate-y-1 hover:bg-slate-900/60 ' + item.hoverBorder">
+        
+        <!-- Logo Element Wrapper -->
+        <div class="h-12 flex items-center justify-center">
+          
+          <!-- Google Logo -->
+          <div *ngIf="item.logoType === 'google'" class="flex items-center justify-center font-bold text-xl tracking-tight">
+            <span class="text-blue-500 text-2xl font-semibold">G</span>
+            <span class="text-red-500 text-2xl font-semibold">o</span>
+            <span class="text-yellow-500 text-2xl font-semibold">o</span>
+            <span class="text-blue-500 text-2xl font-semibold">g</span>
+            <span class="text-green-500 text-2xl font-semibold">l</span>
+            <span class="text-red-500 text-2xl font-semibold">e</span>
+          </div>
+
+          <!-- Microsoft Logo -->
+          <div *ngIf="item.logoType === 'microsoft'" class="flex items-center justify-center gap-2">
+            <div class="grid grid-cols-2 gap-[2px] w-5 h-5">
+              <div class="bg-[#f25022] w-2.5 h-2.5"></div>
+              <div class="bg-[#7fba00] w-2.5 h-2.5"></div>
+              <div class="bg-[#00a4ef] w-2.5 h-2.5"></div>
+              <div class="bg-[#ffb900] w-2.5 h-2.5"></div>
+            </div>
+            <span class="font-bold text-slate-200 text-lg tracking-tight group-hover:text-white">Microsoft</span>
+          </div>
+
+          <!-- Amazon Logo -->
+          <div *ngIf="item.logoType === 'amazon'" class="flex flex-col items-center justify-center relative pt-1">
+            <span class="font-bold text-slate-200 text-xl tracking-tight group-hover:text-white">amazon</span>
+            <i class="fa-solid fa-arrow-right-long text-amber-500 text-xs rotate-[15deg] -mt-1 h-3 translate-x-0.5"></i>
+          </div>
+
+          <!-- Accenture Logo -->
+          <div *ngIf="item.logoType === 'accenture'" class="flex items-center justify-center gap-1">
+            <span class="font-bold text-slate-200 text-lg tracking-tight group-hover:text-white">accenture</span>
+            <span class="text-purple-500 font-extrabold text-lg">></span>
+          </div>
+
+          <!-- TCS Logo -->
+          <div *ngIf="item.logoType === 'tcs'" class="flex items-center justify-center gap-2">
+            <div class="w-6 h-6 rounded-full bg-blue-600 flex items-center justify-center font-black text-white text-[10px]">T</div>
+            <span class="font-black text-slate-200 text-lg tracking-wider group-hover:text-white">TCS</span>
+          </div>
+
+          <!-- Infosys Logo -->
+          <div *ngIf="item.logoType === 'infosys'" class="flex items-center justify-center">
+            <span class="font-bold text-sky-400 text-lg tracking-tight">Info</span>
+            <span class="font-bold text-slate-200 text-lg tracking-tight group-hover:text-white">sys</span>
+          </div>
+
+          <!-- Capgemini Logo -->
+          <div *ngIf="item.logoType === 'capgemini'" class="flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-diamond text-blue-500 text-xs animate-pulse"></i>
+            <span class="font-bold text-slate-200 text-md tracking-tight group-hover:text-white">Capgemini</span>
+          </div>
+
+          <!-- Wipro Logo -->
+          <div *ngIf="item.logoType === 'wipro'" class="flex items-center justify-center gap-2">
+            <div class="flex -space-x-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-blue-500/80"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-green-500/80"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
+            </div>
+            <span class="font-bold text-slate-200 text-lg tracking-tight group-hover:text-white">Wipro</span>
+          </div>
+
+        </div>
+
+        <!-- Info details -->
+        <span class="text-xs text-slate-500 font-medium tracking-tight bg-slate-950/60 px-3.5 py-1.5 rounded-full border border-slate-900/60 group-hover:text-slate-300 transition-colors duration-300 flex items-center gap-1.5">
+          <span>{{ item.info }}</span>
+          <i class="fa-solid fa-chevron-right text-[8px] opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all duration-300 text-cyan-400"></i>
+        </span>
+
+      </div>
+    </div>
+
+  </div>
+</section>

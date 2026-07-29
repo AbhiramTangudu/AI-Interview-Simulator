@@ -1,0 +1,187 @@
+/* Theme Toggle Container */
+.theme-toggle-container {
+  width: 60px;
+  height: 32px;
+  border-radius: 9999px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  transition: background 400ms cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 400ms cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1.5px solid transparent;
+  user-select: none;
+}
+
+/* Background States */
+.light-bg {
+  background: linear-gradient(to right, #38bdf8, #bae6fd);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1), 0 4px 10px rgba(56, 189, 248, 0.2);
+}
+
+.dark-bg {
+  background: linear-gradient(to right, #020617, #1e1b4b);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Sliding Thumb Knob */
+.theme-toggle-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ffffff;
+  position: absolute;
+  left: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15), 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: transform 450ms cubic-bezier(0.34, 1.56, 0.64, 1),
+              background 400ms ease;
+  z-index: 10;
+}
+
+/* Elastic Pop scale effect on active toggles */
+.theme-toggle-container:active .theme-toggle-thumb {
+  transform: scale(0.92);
+}
+
+/* Translate thumb in dark mode */
+.dark-thumb {
+  transform: translateX(26px) !important;
+  background: #cbd5e1;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3), 0 0 8px rgba(129, 140, 248, 0.35);
+}
+
+.theme-toggle-container:active .dark-thumb {
+  transform: translateX(26px) scale(0.92) !important;
+}
+
+/* Icons */
+.sun-icon {
+  width: 16px;
+  height: 16px;
+  color: #f59e0b;
+  transition: transform 450ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.moon-icon {
+  width: 14px;
+  height: 14px;
+  color: #1e293b;
+  transition: transform 450ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.theme-toggle-container:hover .sun-icon {
+  transform: rotate(20deg);
+}
+
+.theme-toggle-container:hover .moon-icon {
+  transform: rotate(-15deg);
+}
+
+/* Clouds (Light Mode) */
+.clouds-wrapper {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 400ms ease, transform 450ms cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateY(6px);
+}
+
+.clouds-wrapper.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cloud {
+  position: absolute;
+  height: auto;
+}
+
+.cloud-1 {
+  width: 16px;
+  right: 6px;
+  top: 4px;
+  animation: floatCloud 4s ease-in-out infinite alternate;
+}
+
+.cloud-2 {
+  width: 12px;
+  right: 18px;
+  bottom: 3px;
+  animation: floatCloud 5s ease-in-out infinite alternate-reverse;
+}
+
+/* Stars (Dark Mode) */
+.stars-wrapper {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 450ms ease, transform 450ms cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateY(-6px);
+}
+
+.stars-wrapper.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.star {
+  position: absolute;
+  background: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 3px #ffffff, 0 0 5px #ffffff;
+}
+
+.star-1 {
+  width: 2px;
+  height: 2px;
+  top: 6px;
+  left: 10px;
+  animation: twinkle 2s infinite alternate;
+}
+
+.star-2 {
+  width: 1.5px;
+  height: 1.5px;
+  bottom: 8px;
+  left: 18px;
+  animation: twinkle 3s infinite alternate 1s;
+}
+
+.star-3 {
+  width: 2px;
+  height: 2px;
+  top: 14px;
+  left: 28px;
+  animation: twinkle 2.5s infinite alternate 0.5s;
+}
+
+/* Keyframe Animations */
+@keyframes floatCloud {
+  from { transform: translateX(0); }
+  to { transform: translateX(3px); }
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.25; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1.2); }
+}
+
+/* Pop In animation for active state icon changes */
+.animate-popIn {
+  animation: popIn 300ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes popIn {
+  from { transform: scale(0) rotate(-45deg); opacity: 0; }
+  to { transform: scale(1) rotate(0); opacity: 1; }
+}

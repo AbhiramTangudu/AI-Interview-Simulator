@@ -1,0 +1,445 @@
+<div class="max-w-[1650px] mx-auto space-y-6 animate-fadeIn select-none p-1">
+  
+  <!-- Premium Header & Dynamic Tabs selector -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-900 pb-5">
+    <div>
+      <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 text-[10px] font-bold mb-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping"></span>
+        <span>Evaluator Report Engine Active</span>
+      </div>
+      <h1 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+        Performance Analytics & Reports
+      </h1>
+      <p class="text-xs text-slate-400 mt-0.5 font-light">
+        Review session feedback, trace historical calibration gains, and analyze readiness percentiles.
+      </p>
+    </div>
+
+    <!-- Nav Tab Buttons -->
+    <div class="flex bg-slate-950 p-1.5 border border-slate-800 rounded-2xl gap-1">
+      <button
+        (click)="setTab('results')"
+        [ngClass]="activeTab() === 'results' ? 'bg-cyan-500 text-slate-950 font-bold' : 'text-slate-400 hover:text-white'"
+        class="px-4 py-2 rounded-xl text-xs transition-all cursor-pointer focus:outline-none"
+      >
+        📊 Results Report
+      </button>
+      <button
+        (click)="setTab('history')"
+        [ngClass]="activeTab() === 'history' ? 'bg-cyan-500 text-slate-950 font-bold' : 'text-slate-400 hover:text-white'"
+        class="px-4 py-2 rounded-xl text-xs transition-all cursor-pointer focus:outline-none"
+      >
+        📜 History Log
+      </button>
+      <button
+        (click)="setTab('analytics')"
+        [ngClass]="activeTab() === 'analytics' ? 'bg-cyan-500 text-slate-950 font-bold' : 'text-slate-400 hover:text-white'"
+        class="px-4 py-2 rounded-xl text-xs transition-all cursor-pointer focus:outline-none"
+      >
+        📈 Analytics Trends
+      </button>
+    </div>
+  </div>
+
+  <!-- TAB 1: DETAILED SESSION RESULTS REPORT -->
+  <div [class.hidden]="activeTab() !== 'results'" class="space-y-6 animate-fadeIn">
+    <!-- Hero Results Card & Download Actions -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <!-- Overall Score circle -->
+      <div class="lg:col-span-8 p-6 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-900/90 to-indigo-950/60 border border-slate-800/80 relative overflow-hidden shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div class="absolute -top-16 -right-16 w-48 h-48 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <!-- Left Circular Donut -->
+        <div class="flex flex-col items-center justify-center flex-shrink-0">
+          <div class="relative w-32 h-32 flex items-center justify-center">
+            <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="42" stroke="currentColor" stroke-width="8" class="text-slate-800" fill="transparent" />
+              <circle cx="50" cy="50" r="42" stroke="url(#heroResultGradient)" stroke-width="8" stroke-linecap="round" class="transition-all duration-1000 ease-out" fill="transparent" stroke-dasharray="264" stroke-dashoffset="29" />
+              <defs>
+                <linearGradient id="heroResultGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#06b6d4" />
+                  <stop offset="100%" stop-color="#10b981" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="absolute text-center flex flex-col justify-center items-center">
+              <span class="text-3xl font-black text-white">89%</span>
+              <span class="text-[8px] font-bold text-slate-450 uppercase tracking-widest">Score</span>
+            </div>
+          </div>
+          
+          <div class="mt-3 px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-full text-[10px] font-bold">
+            Excellent Performance
+          </div>
+        </div>
+
+        <!-- Right Summary Stats -->
+        <div class="flex-1 space-y-4">
+          <div>
+            <h3 class="text-base font-extrabold text-white tracking-tight">Google Mock Session Summary</h3>
+            <p class="text-xs text-slate-400 leading-normal font-light">Your technical interview questions were custom-generated from your linked PDF resume.</p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs">
+            <div class="p-2.5 bg-slate-950/80 border border-slate-850 rounded-xl">
+              <span class="text-slate-500 text-[10px] uppercase font-bold block">Company Target</span>
+              <span class="text-white font-bold">Google</span>
+            </div>
+            <div class="p-2.5 bg-slate-950/80 border border-slate-850 rounded-xl">
+              <span class="text-slate-500 text-[10px] uppercase font-bold block">Target Role</span>
+              <span class="text-white font-bold truncate max-w-[120px] block">Frontend Developer</span>
+            </div>
+            <div class="p-2.5 bg-slate-950/80 border border-slate-850 rounded-xl">
+              <span class="text-slate-500 text-[10px] uppercase font-bold block">Session Duration</span>
+              <span class="text-white font-bold">30 Minutes</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Panel: Share & Retake -->
+      <div class="lg:col-span-4 p-5 rounded-2xl bg-slate-900/40 border border-slate-800/60 flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute -bottom-10 -right-10 w-36 h-36 bg-purple-500/5 rounded-full blur-2xl pointer-events-none"></div>
+
+        <div>
+          <span class="text-[9px] font-bold text-slate-500 uppercase tracking-widest block mb-2">Export options</span>
+          <p class="text-[11px] text-slate-400 font-light">Download a detailed breakdown report or copy performance score hashes to resume profiles.</p>
+        </div>
+
+        <div class="space-y-2 pt-4 border-t border-slate-900">
+          <div class="grid grid-cols-2 gap-2">
+            <button class="py-2.5 rounded-xl bg-slate-850 hover:bg-slate-800 text-white font-bold text-[10.5px] border border-slate-800 flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
+              <span>⬇ Download PDF</span>
+            </button>
+            <button class="py-2.5 rounded-xl bg-slate-850 hover:bg-slate-800 text-white font-bold text-[10.5px] border border-slate-800 flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
+              <span>🔗 Share URL</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <a routerLink="/interview" class="py-2.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 border border-cyan-500/20 text-center font-bold text-[10.5px] transition-colors cursor-pointer">
+              Practice Weak Areas
+            </a>
+            <a routerLink="/interview" class="py-2.5 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-400 border border-indigo-500/20 text-center font-bold text-[10.5px] transition-colors cursor-pointer">
+              🔄 Retake Test
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Performance Parameters radial grid -->
+    <div class="space-y-3.5">
+      <div>
+        <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest block">Live Evaluator Metrics</h3>
+        <p class="text-[11px] text-slate-500">Fine-grained indicators derived from speech pace and eye alignment checks</p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div *ngFor="let radial of radialMetrics" class="p-4 rounded-xl bg-slate-950/60 border border-slate-850 flex items-center gap-4 hover:border-slate-800 transition-colors">
+          <!-- Circular Indicator Donut -->
+          <div class="relative w-12 h-12 flex items-center justify-center flex-shrink-0 select-none">
+            <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="42" stroke="currentColor" stroke-width="8" class="text-slate-900" fill="transparent" />
+              <circle cx="50" cy="50" r="42" stroke="currentColor" stroke-width="8" stroke-linecap="round" [class]="radial.color" fill="transparent" stroke-dasharray="264" [attr.stroke-dashoffset]="264 - (264 * (radial.score / 100))" />
+            </svg>
+            <span class="absolute text-[10.5px] font-black text-white font-mono">{{ radial.score }}%</span>
+          </div>
+
+          <div>
+            <p class="text-[11px] font-bold text-slate-200 leading-normal">{{ radial.name }}</p>
+            <p class="text-[9px] text-slate-500">Rating: Good</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skill Radar Chart & Placement Readiness progress -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Radar Canvas -->
+      <div class="lg:col-span-6 p-6 rounded-2xl bg-slate-900/80 border border-slate-800/80 backdrop-blur-xl shadow-lg space-y-4">
+        <div>
+          <h3 class="text-sm font-bold text-white tracking-tight">Competency Radar Index</h3>
+          <p class="text-xs text-slate-400">Tracing dimensions against targeted team baselines</p>
+        </div>
+
+        <div class="h-64 relative w-full flex items-center justify-center pt-2">
+          <canvas #radarCanvas></canvas>
+        </div>
+      </div>
+
+      <!-- Placement Readiness Progress -->
+      <div class="lg:col-span-6 p-6 rounded-2xl bg-slate-900/80 border border-slate-800/80 backdrop-blur-xl shadow-lg space-y-4">
+        <div>
+          <h3 class="text-sm font-bold text-white tracking-tight">Hiring Placement Readiness</h3>
+          <p class="text-xs text-slate-400 font-light">Evaluated compatibility index based on historic performance</p>
+        </div>
+
+        <div class="space-y-3 pt-1">
+          <div *ngFor="let comp of readiness" class="space-y-1.5">
+            <div class="flex justify-between text-[11px] font-medium">
+              <span class="text-slate-350">{{ comp.company }}</span>
+              <span class="text-white font-bold font-mono">{{ comp.score }}%</span>
+            </div>
+            <div class="h-1.5 bg-slate-950 rounded-full overflow-hidden border border-slate-900">
+              <div [class]="comp.color + ' h-full rounded-full transition-all duration-1000 shadow-sm'" [style.width.%]="comp.score"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Accordion Questions review -->
+    <div class="space-y-4">
+      <div>
+        <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest block">Question-by-Question Diagnostics</h3>
+        <p class="text-[11px] text-slate-500">Trace suggestions and key weaknesses inside individual answers</p>
+      </div>
+
+      <div class="space-y-3">
+        <div
+          *ngFor="let rev of questionReviews"
+          class="rounded-xl border border-slate-850 overflow-hidden bg-slate-950/40 hover:border-slate-800 transition-colors"
+        >
+          <!-- Collapsible Header -->
+          <div
+            (click)="toggleQuestion(rev.id)"
+            class="p-4 bg-slate-900/30 flex items-center justify-between gap-4 cursor-pointer select-none"
+          >
+            <div class="flex items-center gap-3 truncate">
+              <span class="w-5 h-5 rounded-full bg-slate-900 text-cyan-400 text-[10px] font-bold flex items-center justify-center">
+                {{ rev.index }}
+              </span>
+              <div class="truncate">
+                <span class="text-xs font-bold text-slate-100 truncate block">{{ rev.question }}</span>
+                <span class="text-[9px] text-slate-550 uppercase tracking-wide font-bold">{{ rev.category }}</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <span class="px-2 py-0.5 rounded text-[9px] font-bold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 font-mono">
+                {{ rev.score }}% Pass
+              </span>
+              <span class="text-slate-400 text-xs transition-transform duration-300" [class.rotate-180]="expandedQuestionId() === rev.id">
+                ▼
+              </span>
+            </div>
+          </div>
+
+          <!-- Collapsible Body -->
+          <div
+            *ngIf="expandedQuestionId() === rev.id"
+            class="p-4 border-t border-slate-900/60 space-y-4 bg-slate-950/70 animate-fadeIn text-xs"
+          >
+            <!-- User response -->
+            <div class="space-y-1">
+              <span class="text-[9px] font-bold text-slate-500 uppercase tracking-wider block">Candidate Transcribed Speech</span>
+              <p class="p-3 bg-slate-900/30 border border-slate-850 rounded-xl text-slate-350 leading-relaxed font-light italic">
+                "{{ rev.userResponse }}"
+              </p>
+            </div>
+
+            <!-- AI Feedback -->
+            <div class="space-y-1">
+              <span class="text-[9px] font-bold text-slate-500 uppercase tracking-wider block">Interviewer AI Evaluation</span>
+              <p class="p-3 bg-cyan-500/5 border border-cyan-500/10 rounded-xl text-slate-300 font-light leading-relaxed">
+                {{ rev.aiFeedback }}
+              </p>
+            </div>
+
+            <!-- Strengths & Weakness splits -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Strengths -->
+              <div class="p-3.5 bg-emerald-500/5 border border-emerald-500/10 rounded-xl space-y-2">
+                <span class="text-[9px] font-bold text-emerald-400 uppercase tracking-wider block">Key Strengths</span>
+                <ul class="space-y-1.5">
+                  <li *ngFor="let str of rev.strengths" class="flex items-start gap-1.5 text-slate-300 font-light text-[11px]">
+                    <span class="text-emerald-400">✔</span>
+                    <span>{{ str }}</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Weakness / Improvements -->
+              <div class="p-3.5 bg-rose-500/5 border border-rose-500/10 rounded-xl space-y-2">
+                <span class="text-[9px] font-bold text-rose-400 uppercase tracking-wider block">Areas to improve</span>
+                <ul class="space-y-1.5">
+                  <li *ngFor="let weak of rev.weaknesses" class="flex items-start gap-1.5 text-slate-300 font-light text-[11px]">
+                    <span class="text-rose-400">⚠</span>
+                    <span>{{ weak }}</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Suggestion -->
+            <div class="p-3 bg-indigo-500/5 border border-indigo-500/10 rounded-xl text-[11px] text-indigo-300 leading-normal flex items-start gap-2">
+              <span class="font-extrabold">💡</span>
+              <span class="font-light"><strong class="font-bold text-indigo-200">Advice:</strong> {{ rev.improvements[0] }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Coaching recommendation cards -->
+    <div class="space-y-3.5 pt-2">
+      <div>
+        <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest block">AI Placement Action Plan</h3>
+        <p class="text-[11px] text-slate-500">Action items recommended before your next actual hiring round</p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+        <div *ngFor="let rec of recommendations" class="p-3.5 bg-slate-950/60 border border-slate-850 hover:border-slate-800 rounded-xl text-center space-y-2 group transition-all">
+          <div class="w-8 h-8 rounded-full bg-slate-900 text-sm flex items-center justify-center mx-auto border border-slate-850 group-hover:scale-110 transition-transform">
+            {{ rec.icon }}
+          </div>
+          <div>
+            <h4 class="text-[11px] font-bold text-slate-200">{{ rec.title }}</h4>
+            <p class="text-[9px] text-slate-500 leading-normal mt-0.5">{{ rec.desc }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: INTERVIEW HISTORY LOG TABLE -->
+  <div [class.hidden]="activeTab() !== 'history'" class="space-y-5 animate-fadeIn">
+    <!-- Filter bar -->
+    <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-850 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <h3 class="text-xs font-bold text-white uppercase tracking-wider">Historical Logs</h3>
+        <p class="text-[10px] text-slate-400 font-light">Locate and view reports cards of prior attempts</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+        <select
+          [ngModel]="statusFilter()"
+          (ngModelChange)="statusFilter.set($event)"
+          class="px-3 py-1.5 bg-slate-950 border border-slate-800 rounded-lg text-xs text-slate-350 outline-none w-full sm:w-auto cursor-pointer"
+        >
+          <option value="all">All status</option>
+          <option value="Excellent">Excellent (88%+)</option>
+          <option value="Good">Good (80%-87%)</option>
+          <option value="Needs Improvement">Needs Improvement (&lt;80%)</option>
+        </select>
+        
+        <input
+          type="text"
+          placeholder="Search target company or role..."
+          [ngModel]="searchQuery()"
+          (ngModelChange)="searchQuery.set($event)"
+          class="px-3 py-1.5 bg-slate-950 border border-slate-800 rounded-lg text-xs text-slate-200 outline-none w-full sm:w-56 focus:border-cyan-500"
+        />
+      </div>
+    </div>
+
+    <!-- History Table -->
+    <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800/80 backdrop-blur-xl shadow-lg overflow-x-auto custom-scrollbar">
+      <table class="w-full text-left text-xs border-collapse">
+        <thead>
+          <tr class="border-b border-slate-800/80 text-slate-450 uppercase tracking-wider text-[10px] font-semibold">
+            <th class="pb-3 pl-2">Company Style</th>
+            <th class="pb-3">Calibrated Role</th>
+            <th class="pb-3">Attempted Date</th>
+            <th class="pb-3">Duration</th>
+            <th class="pb-3">Overall Score</th>
+            <th class="pb-3">Status Rating</th>
+            <th class="pb-3 text-right pr-2">Action</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-850/60">
+          <tr *ngFor="let log of getFilteredHistory()" class="hover:bg-slate-950/40 transition-colors group">
+            <td class="py-3.5 pl-2">
+              <div class="flex items-center gap-3">
+                <div class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-850 text-white flex items-center justify-center font-bold text-[10px]">
+                  {{ log.company.charAt(0) }}
+                </div>
+                <span class="font-bold text-slate-200">{{ log.company }}</span>
+              </div>
+            </td>
+            <td class="py-3.5 text-slate-300 font-medium">{{ log.role }}</td>
+            <td class="py-3.5 text-slate-450 font-mono">{{ log.date }}</td>
+            <td class="py-3.5 text-slate-450">{{ log.duration }}</td>
+            <td class="py-3.5">
+              <span
+                [ngClass]="{
+                  'text-emerald-400 bg-emerald-500/10 border-emerald-500/20': log.score >= 88,
+                  'text-cyan-400 bg-cyan-500/10 border-cyan-500/20': log.score >= 80 && log.score < 88,
+                  'text-amber-400 bg-amber-500/10 border-amber-500/20': log.score < 80
+                }"
+                class="px-2.5 py-1 rounded-full border font-bold text-xs font-mono"
+              >
+                {{ log.score }}%
+              </span>
+            </td>
+            <td class="py-3.5 text-slate-400">{{ log.status }}</td>
+            <td class="py-3.5 text-right pr-2">
+              <button (click)="setTab('results')" class="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-slate-900 border border-slate-850 text-slate-300 text-xs font-semibold cursor-pointer">
+                View Report
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB 3: ANALYTICS DASHBOARD CHART GRIDS -->
+  <div [class.hidden]="activeTab() !== 'analytics'" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 animate-fadeIn">
+    <!-- Chart 1: Weekly Practice -->
+    <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800/80 backdrop-blur-xl shadow-lg space-y-4">
+      <div>
+        <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest block">Weekly Practice Hours</h3>
+        <p class="text-[10px] text-slate-500">Accumulated session limits per week</p>
+      </div>
+      <div class="h-56 relative w-full">
+        <canvas #weeklyCanvas></canvas>
+      </div>
+    </div>
+
+    <!-- Chart 2: Monthly Progress -->
+    <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800/80 backdrop-blur-xl shadow-lg space-y-4">
+      <div>
+        <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest block">Monthly Progress Average</h3>
+        <p class="text-[10px] text-slate-500">Gradual scores increases across mock months</p>
+      </div>
+      <div class="h-56 relative w-full">
+        <canvas #monthlyCanvas></canvas>
+      </div>
+    </div>
+
+    <!-- Chart 3: Confidence Trend -->
+    <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800/80 backdrop-blur-xl shadow-lg space-y-4">
+      <div>
+        <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest block">Confidence Score Index</h3>
+        <p class="text-[10px] text-slate-500">Tracing vocal pitch levels over time</p>
+      </div>
+      <div class="h-56 relative w-full">
+        <canvas #confidenceCanvas></canvas>
+      </div>
+    </div>
+
+    <!-- Chart 4: ATS Resume Match Trend -->
+    <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800/80 backdrop-blur-xl shadow-lg space-y-4">
+      <div>
+        <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest block">Resume ATS Score gains</h3>
+        <p class="text-[10px] text-slate-500">Matching target engineering roles CV scores</p>
+      </div>
+      <div class="h-56 relative w-full">
+        <canvas #atsCanvas></canvas>
+      </div>
+    </div>
+
+    <!-- Chart 5: Company performance splits -->
+    <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800/80 backdrop-blur-xl shadow-lg space-y-4">
+      <div>
+        <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest block">Company Performance</h3>
+        <p class="text-[10px] text-slate-500">Performance ratings by company questionnaire type</p>
+      </div>
+      <div class="h-56 relative w-full">
+        <canvas #companyCanvas></canvas>
+      </div>
+    </div>
+  </div>
+
+</div>

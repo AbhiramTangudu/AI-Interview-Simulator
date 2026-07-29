@@ -1,0 +1,59 @@
+<div class="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl shadow-cyan-950/40 z-50 animate-fadeIn text-xs overflow-hidden">
+  <!-- Header -->
+  <div class="p-3.5 border-b border-slate-800 flex items-center justify-between bg-slate-950/40">
+    <div class="flex items-center gap-2">
+      <span class="font-bold text-white text-sm">Notifications</span>
+      <span class="px-2 py-0.5 text-[10px] font-bold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 rounded-full">
+        {{ notifications().length }}
+      </span>
+    </div>
+    <button
+      (click)="markAllAsRead()"
+      class="text-[11px] text-cyan-400 hover:text-cyan-300 font-medium hover:underline focus:outline-none"
+    >
+      Mark all as read
+    </button>
+  </div>
+
+  <!-- Notifications List -->
+  <div class="max-h-80 overflow-y-auto custom-scrollbar divide-y divide-slate-800/50">
+    <div
+      *ngFor="let item of notifications()"
+      [ngClass]="{ 'bg-cyan-500/5': !item.read }"
+      class="p-3.5 hover:bg-slate-800/50 transition-colors flex items-start gap-3 relative group"
+    >
+      <!-- Unread Indicator Dot -->
+      <div *ngIf="!item.read" class="w-2 h-2 rounded-full bg-cyan-400 mt-1.5 flex-shrink-0"></div>
+
+      <!-- Icon according to type -->
+      <div
+        [ngClass]="{
+          'bg-emerald-500/10 text-emerald-400 border-emerald-500/20': item.type === 'success',
+          'bg-cyan-500/10 text-cyan-400 border-cyan-500/20': item.type === 'info',
+          'bg-amber-500/10 text-amber-400 border-amber-500/20': item.type === 'warning'
+        }"
+        class="w-8 h-8 rounded-xl border flex items-center justify-center flex-shrink-0"
+      >
+        <svg *ngIf="item.type === 'success'" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+        <svg *ngIf="item.type === 'info'" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+        <svg *ngIf="item.type === 'warning'" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+      </div>
+
+      <!-- Content -->
+      <div class="flex-1 space-y-0.5">
+        <div class="flex items-center justify-between">
+          <h5 class="font-semibold text-slate-100 text-xs">{{ item.title }}</h5>
+          <span class="text-[10px] text-slate-500">{{ item.time }}</span>
+        </div>
+        <p class="text-[11px] text-slate-400 leading-normal">{{ item.message }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="p-2.5 bg-slate-950/60 border-t border-slate-800 text-center">
+    <button (click)="closePanel.emit()" class="text-[11px] text-slate-400 hover:text-white transition-colors">
+      Close Notifications
+    </button>
+  </div>
+</div>

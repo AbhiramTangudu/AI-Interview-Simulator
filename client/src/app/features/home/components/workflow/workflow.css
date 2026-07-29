@@ -1,0 +1,21 @@
+/* Timeline Cards styling */
+.group {
+  transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 400ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 400ms cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover {
+  transform: translateY(-5px) scale(1.03);
+  background-color: rgba(15, 23, 42, 0.5) !important;
+  border-color: rgba(99, 102, 241, 0.3) !important;
+  box-shadow: 0 15px 30px -10px rgba(99, 102, 241, 0.1),
+              0 0 1px 1px rgba(99, 102, 241, 0.08) inset;
+}
+
+/* Connective dot scale */
+.group:hover div[class*="-right-4"] {
+  background-color: #22d3ee !important;
+  box-shadow: 0 0 8px #22d3ee;
+}

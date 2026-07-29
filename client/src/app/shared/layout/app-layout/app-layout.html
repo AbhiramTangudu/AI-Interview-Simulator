@@ -1,0 +1,23 @@
+<div class="flex h-screen bg-slate-950 text-slate-100 font-sans overflow-hidden">
+  <!-- Collapsible Sidebar Component -->
+  <app-sidebar
+    [isCollapsed]="isCollapsed()"
+    [isMobileOpen]="isMobileOpen()"
+    (toggleCollapse)="toggleCollapse()"
+    (closeMobile)="closeMobile()"
+  ></app-sidebar>
+
+  <!-- Main Viewport Column -->
+  <div class="flex-1 flex flex-col h-screen overflow-hidden min-w-0">
+    <!-- Top Navigation Header -->
+    <app-top-navbar
+      [isMobileOpen]="isMobileOpen()"
+      (toggleMobile)="toggleMobile()"
+    ></app-top-navbar>
+
+    <!-- Content Outlet (Dashboard, Reports, Profile, etc.) -->
+    <main class="flex-1 overflow-y-auto p-4 sm:p-8 bg-slate-950 relative custom-scrollbar">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

@@ -1,0 +1,59 @@
+<div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800/80 backdrop-blur-xl shadow-lg space-y-6">
+  <!-- Section 1: Technical Skills -->
+  <div class="space-y-2.5">
+    <div class="flex items-center gap-2">
+      <div class="w-2 h-2 rounded-full bg-cyan-400"></div>
+      <h4 class="text-xs font-bold text-slate-200 uppercase tracking-wider">
+        Detected Technical Skills ({{ resumeService.skillsData().technical.length }})
+      </h4>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <span
+        *ngFor="let skill of resumeService.skillsData().technical"
+        class="px-3 py-1 rounded-xl bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 text-xs font-medium hover:bg-cyan-500/20 transition-colors cursor-default"
+      >
+        {{ skill }}
+      </span>
+    </div>
+  </div>
+
+  <!-- Section 2: Soft Skills -->
+  <div class="space-y-2.5">
+    <div class="flex items-center gap-2">
+      <div class="w-2 h-2 rounded-full bg-indigo-400"></div>
+      <h4 class="text-xs font-bold text-slate-200 uppercase tracking-wider">
+        Soft Skills & Competencies ({{ resumeService.skillsData().soft.length }})
+      </h4>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <span
+        *ngFor="let skill of resumeService.skillsData().soft"
+        class="px-3 py-1 rounded-xl bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 text-xs font-medium hover:bg-indigo-500/20 transition-colors cursor-default"
+      >
+        {{ skill }}
+      </span>
+    </div>
+  </div>
+
+  <!-- Section 3: Missing Keywords / High Demand Skills -->
+  <div class="space-y-2.5 pt-2 border-t border-slate-800/60">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-2 h-2 rounded-full bg-rose-400 animate-pulse"></div>
+        <h4 class="text-xs font-bold text-rose-400 uppercase tracking-wider">
+          Missing Target Keywords ({{ resumeService.skillsData().missing.length }})
+        </h4>
+      </div>
+      <span class="text-[10px] text-slate-400">Recommended to add</span>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <span
+        *ngFor="let skill of resumeService.skillsData().missing"
+        class="px-3 py-1 rounded-xl bg-rose-500/10 text-rose-300 border border-rose-500/20 text-xs font-medium flex items-center gap-1.5 hover:bg-rose-500/20 transition-colors cursor-default"
+      >
+        <svg class="w-3 h-3 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+        <span>{{ skill }}</span>
+      </span>
+    </div>
+  </div>
+</div>

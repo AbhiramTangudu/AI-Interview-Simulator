@@ -1,0 +1,61 @@
+<section class="relative py-20 md:py-28 overflow-hidden bg-slate-950/40 border-t border-slate-900">
+  <!-- Grid backdrop decoration -->
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,#1e1b4b_0%,transparent_50%)] opacity-30"></div>
+  
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto space-y-4 mb-16 sm:mb-20">
+      <span class="inline-block text-xs font-bold uppercase tracking-widest bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
+        Interactive Workflow
+      </span>
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
+        How Spirit AI Works
+      </h2>
+      <div class="w-16 h-1 bg-gradient-to-r from-cyan-500 to-purple-600 mx-auto rounded-full mt-2"></div>
+      <p class="text-slate-400 text-base font-light">
+        A seamless 6-step evaluation loop designed to replicate real-world interview conditions and yield actionable development metrics.
+      </p>
+    </div>
+
+    <!-- Timeline Flow Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6 relative">
+      
+      <!-- Connective Line (Desktop - lg screens only) -->
+      <div class="hidden lg:block absolute top-[4.5rem] left-8 right-8 h-[2px] bg-gradient-to-r from-cyan-500/30 via-indigo-500/30 to-purple-500/30 -z-10"></div>
+
+      <!-- Steps Loop -->
+      <div *ngFor="let step of steps; let i = index; let last = last" 
+           class="group relative bg-slate-900/30 backdrop-blur-md border border-slate-900 hover:border-slate-800/80 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between items-center text-center">
+        
+        <!-- Step Number Indicator -->
+        <div class="w-12 h-12 rounded-full bg-slate-950 border border-slate-900 flex items-center justify-center font-bold text-sm text-slate-400 mb-4 group-hover:border-cyan-500/40 group-hover:text-cyan-400 transition-colors duration-300">
+          {{ step.stepNumber }}
+        </div>
+
+        <!-- Icon Plate inside a circle -->
+        <div class="w-14 h-14 rounded-2xl bg-slate-950 border border-slate-900 flex items-center justify-center text-lg mb-4 group-hover:scale-110 transition-transform duration-300">
+          <i [class]="step.icon + ' ' + step.colorClass"></i>
+        </div>
+
+        <!-- Text Details -->
+        <h3 class="text-sm font-bold text-white mb-2 tracking-wide group-hover:text-cyan-400 transition-colors duration-300">
+          {{ step.title }}
+        </h3>
+        <p class="text-[12px] text-slate-500 font-light leading-relaxed">
+          {{ step.description }}
+        </p>
+
+        <!-- Small Arrow Icon for smaller screen guidelines -->
+        <div *ngIf="!last" class="lg:hidden mt-6 text-slate-700 group-hover:text-cyan-400 transition-colors duration-300 text-sm">
+          <i class="fa-solid fa-arrow-down-long animate-bounce"></i>
+        </div>
+
+        <!-- Small Connector Dot Indicator (Desktop) -->
+        <div *ngIf="!last" class="hidden lg:block absolute top-[4.25rem] -right-4 w-2 h-2 rounded-full bg-indigo-500 border border-slate-950 z-20 group-hover:scale-125 transition-transform"></div>
+
+      </div>
+    </div>
+
+  </div>
+</section>

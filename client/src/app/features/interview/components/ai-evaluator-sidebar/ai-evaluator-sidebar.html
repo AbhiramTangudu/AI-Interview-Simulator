@@ -1,0 +1,72 @@
+<div class="p-5 rounded-3xl bg-slate-900/90 border border-slate-800/80 backdrop-blur-xl shadow-2xl space-y-4">
+  <!-- Header -->
+  <div class="flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <div class="w-2 h-2 rounded-full bg-cyan-400"></div>
+      <h3 class="text-xs font-bold text-white uppercase tracking-wider">AI Evaluator Telemetry</h3>
+    </div>
+    <span class="px-2 py-0.5 text-[10px] font-bold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 rounded-full">
+      Live Engine
+    </span>
+  </div>
+
+  <!-- Session Completion Bar -->
+  <div class="space-y-1.5 p-3 rounded-2xl bg-slate-950 border border-slate-800">
+    <div class="flex justify-between text-xs">
+      <span class="text-slate-400 font-medium">Interview Completion</span>
+      <span class="text-cyan-400 font-bold">{{ interviewService.metrics().completionPercentage }}%</span>
+    </div>
+    <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+      <div class="h-full bg-cyan-500 rounded-full transition-all duration-500" [style.width.%]="interviewService.metrics().completionPercentage"></div>
+    </div>
+  </div>
+
+  <!-- Real-Time Speech Metrics Grid -->
+  <div class="grid grid-cols-2 gap-2.5">
+    <!-- Confidence Score -->
+    <div class="p-3 rounded-2xl bg-slate-950 border border-slate-800 space-y-0.5">
+      <span class="text-[10px] text-slate-500 uppercase font-bold">Vocal Pitch</span>
+      <p class="text-base font-extrabold text-emerald-400">{{ interviewService.metrics().confidenceScore }}%</p>
+      <span class="text-[9px] text-emerald-500/80 font-medium">Confident & Clear</span>
+    </div>
+
+    <!-- Filler Words Counter -->
+    <div class="p-3 rounded-2xl bg-slate-950 border border-slate-800 space-y-0.5">
+      <span class="text-[10px] text-slate-500 uppercase font-bold">Filler Words</span>
+      <p class="text-base font-extrabold text-amber-400">{{ interviewService.metrics().fillerWordsCount }}</p>
+      <span class="text-[9px] text-amber-500/80 font-medium">1 "um" detected</span>
+    </div>
+  </div>
+
+  <!-- Questions Trajectory Pills -->
+  <div class="space-y-2 pt-1">
+    <span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Questions Roadmap</span>
+    <div class="space-y-1.5">
+      <div
+        *ngFor="let q of interviewService.questions(); let idx = index"
+        [ngClass]="{
+          'bg-cyan-500/10 border-cyan-500/30 text-white font-bold': idx === interviewService.activeQuestionIndex(),
+          'bg-slate-950/60 border-slate-800/60 text-slate-400': idx !== interviewService.activeQuestionIndex()
+        }"
+        class="p-2.5 rounded-xl border text-xs flex items-center justify-between transition-colors"
+      >
+        <div class="flex items-center gap-2 truncate">
+          <span
+            [ngClass]="{
+              'bg-cyan-500 text-slate-950 font-bold': idx === interviewService.activeQuestionIndex(),
+              'bg-slate-800 text-slate-400': idx !== interviewService.activeQuestionIndex()
+            }"
+            class="w-5 h-5 rounded-full text-[10px] flex items-center justify-center flex-shrink-0"
+          >
+            {{ idx + 1 }}
+          </span>
+          <span class="truncate">{{ q.title }}</span>
+        </div>
+
+        <span *ngIf="idx < interviewService.activeQuestionIndex()" class="text-emerald-400 text-xs font-bold">✓</span>
+        <span *ngIf="idx === interviewService.activeQuestionIndex()" class="text-cyan-400 text-[10px] font-bold">Active</span>
+        <span *ngIf="idx > interviewService.activeQuestionIndex()" class="text-slate-600 text-[10px]">Upcoming</span>
+      </div>
+    </div>
+  </div>
+</div>

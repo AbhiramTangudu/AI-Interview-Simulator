@@ -1,0 +1,53 @@
+/* Companies Elevation, Glow and Slide Transitions */
+.group {
+  transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 400ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 400ms cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover {
+  transform: translateY(-5px) scale(1.025);
+  background-color: rgba(15, 23, 42, 0.6) !important;
+}
+
+/* Color-matched glows based on the brand logos */
+.group:has(.text-red-500):hover {
+  box-shadow: 0 15px 30px -10px rgba(239, 68, 68, 0.12),
+              0 0 1px 1px rgba(239, 68, 68, 0.08) inset;
+}
+
+.group:has(.bg-\[\#f25022\]):hover {
+  box-shadow: 0 15px 30px -10px rgba(56, 189, 248, 0.12),
+              0 0 1px 1px rgba(56, 189, 248, 0.08) inset;
+}
+
+.group:has(.fa-arrow-right-long):hover {
+  box-shadow: 0 15px 30px -10px rgba(245, 158, 11, 0.12),
+              0 0 1px 1px rgba(245, 158, 11, 0.08) inset;
+}
+
+.group:has(.text-purple-500):hover {
+  box-shadow: 0 15px 30px -10px rgba(168, 85, 247, 0.12),
+              0 0 1px 1px rgba(168, 85, 247, 0.08) inset;
+}
+
+.group:has(.bg-blue-600):hover {
+  box-shadow: 0 15px 30px -10px rgba(37, 99, 235, 0.12),
+              0 0 1px 1px rgba(37, 99, 235, 0.08) inset;
+}
+
+.group:has(.text-sky-400):hover {
+  box-shadow: 0 15px 30px -10px rgba(56, 189, 248, 0.12),
+              0 0 1px 1px rgba(56, 189, 248, 0.08) inset;
+}
+
+.group:has(.fa-diamond):hover {
+  box-shadow: 0 15px 30px -10px rgba(59, 130, 246, 0.12),
+              0 0 1px 1px rgba(59, 130, 246, 0.08) inset;
+}
+
+.group:has(.bg-yellow-500\/80):hover {
+  box-shadow: 0 15px 30px -10px rgba(236, 72, 153, 0.12),
+              0 0 1px 1px rgba(236, 72, 153, 0.08) inset;
+}

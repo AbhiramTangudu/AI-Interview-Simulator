@@ -1,0 +1,5 @@
+/* Custom dropdown options for dark theme */
+select option {
+  background-color: #0f172a;
+  color: #f8fafc;
+}

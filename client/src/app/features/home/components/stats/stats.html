@@ -1,0 +1,58 @@
+<section class="relative py-16 md:py-24 bg-slate-950 overflow-hidden">
+  <!-- Decorative background line -->
+  <div class="absolute inset-0 bg-[linear-gradient(to_right,#0f172a_1px,transparent_1px),linear-gradient(to_bottom,#0f172a_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-30"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+      
+      <!-- Stat Card 1 -->
+      <div class="group relative bg-slate-900/25 backdrop-blur-sm border border-slate-900/60 rounded-2xl p-6 md:p-8 text-center transition-all duration-300 hover:border-slate-800/80 hover:bg-slate-900/40">
+        <div class="absolute -inset-px bg-gradient-to-r from-cyan-500/0 to-purple-500/0 group-hover:from-cyan-500/10 group-hover:to-purple-500/10 rounded-2xl transition duration-500 -z-10"></div>
+        <div class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-cyan-400 mb-2 tracking-tight">
+          {{ studentsCount | number }}+
+        </div>
+        <div class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-slate-400">
+          Students Placed
+        </div>
+        <div class="text-[11px] text-slate-600 mt-2 font-light">Active students on platform</div>
+      </div>
+
+      <!-- Stat Card 2 -->
+      <div class="group relative bg-slate-900/25 backdrop-blur-sm border border-slate-900/60 rounded-2xl p-6 md:p-8 text-center transition-all duration-300 hover:border-slate-800/80 hover:bg-slate-900/40">
+        <div class="absolute -inset-px bg-gradient-to-r from-cyan-500/0 to-purple-500/0 group-hover:from-cyan-500/10 group-hover:to-purple-500/10 rounded-2xl transition duration-500 -z-10"></div>
+        <div class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-purple-400 mb-2 tracking-tight">
+          {{ placementSuccess }}%
+        </div>
+        <div class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-slate-400">
+          Success Rate
+        </div>
+        <div class="text-[11px] text-slate-600 mt-2 font-light">Placement success index</div>
+      </div>
+
+      <!-- Stat Card 3 -->
+      <div class="group relative bg-slate-900/25 backdrop-blur-sm border border-slate-900/60 rounded-2xl p-6 md:p-8 text-center transition-all duration-300 hover:border-slate-800/80 hover:bg-slate-900/40">
+        <div class="absolute -inset-px bg-gradient-to-r from-cyan-500/0 to-purple-500/0 group-hover:from-cyan-500/10 group-hover:to-purple-500/10 rounded-2xl transition duration-500 -z-10"></div>
+        <div class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-cyan-400 mb-2 tracking-tight">
+          {{ mockInterviewsCount | number }}+
+        </div>
+        <div class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-slate-400">
+          Mock Interviews
+        </div>
+        <div class="text-[11px] text-slate-600 mt-2 font-light">Conversations analyzed by AI</div>
+      </div>
+
+      <!-- Stat Card 4 -->
+      <div class="group relative bg-slate-900/25 backdrop-blur-sm border border-slate-900/60 rounded-2xl p-6 md:p-8 text-center transition-all duration-300 hover:border-slate-800/80 hover:bg-slate-900/40">
+        <div class="absolute -inset-px bg-gradient-to-r from-cyan-500/0 to-purple-500/0 group-hover:from-cyan-500/10 group-hover:to-purple-500/10 rounded-2xl transition duration-500 -z-10"></div>
+        <div class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-purple-400 mb-2 tracking-tight">
+          {{ companiesCount }}+
+        </div>
+        <div class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-slate-400">
+          Target Companies
+        </div>
+        <div class="text-[11px] text-slate-600 mt-2 font-light">Specific prep channels available</div>
+      </div>
+
+    </div>
+  </div>
+</section>

@@ -1,0 +1,312 @@
+<div class="max-w-[1650px] mx-auto space-y-6 animate-fadeIn select-none p-1">
+  
+  <!-- Page Header & Tab selectors -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-900 pb-5">
+    <div>
+      <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 text-[10px] font-bold mb-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping"></span>
+        <span>Account Configuration Hub</span>
+      </div>
+      <h1 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+        User Profile & Settings
+      </h1>
+      <p class="text-xs text-slate-400 mt-0.5 font-light">
+        Manage your CV data parameters, view milestones achievements, and calibrate system properties.
+      </p>
+    </div>
+
+    <!-- Nav Tabs -->
+    <div class="flex bg-slate-950 p-1.5 border border-slate-800 rounded-2xl gap-1">
+      <button
+        (click)="setTab('profile')"
+        [ngClass]="activeTab() === 'profile' ? 'bg-cyan-500 text-slate-950 font-bold' : 'text-slate-400 hover:text-white'"
+        class="px-4 py-2 rounded-xl text-xs transition-all cursor-pointer focus:outline-none"
+      >
+        👤 Profile Details
+      </button>
+      <button
+        (click)="setTab('settings')"
+        [ngClass]="activeTab() === 'settings' ? 'bg-cyan-500 text-slate-950 font-bold' : 'text-slate-400 hover:text-white'"
+        class="px-4 py-2 rounded-xl text-xs transition-all cursor-pointer focus:outline-none"
+      >
+        ⚙️ Settings Panel
+      </button>
+    </div>
+  </div>
+
+  <!-- TAB 1: PROFILE MANAGEMENT & ACHIEVEMENTS -->
+  <div [class.hidden]="activeTab() !== 'profile'" class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start animate-fadeIn">
+    
+    <!-- Left: Editable Form Fields (8 Columns) -->
+    <div class="xl:col-span-8 p-6 rounded-2xl bg-slate-900/80 border border-slate-800/80 backdrop-blur-xl shadow-xl space-y-6 relative overflow-hidden">
+      <!-- Glow Orb -->
+      <div class="absolute -top-16 -right-16 w-40 h-40 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div>
+        <h2 class="text-sm font-bold text-white uppercase tracking-wider">Candidate Profile</h2>
+        <p class="text-[11px] text-slate-400 font-light">Update personal metadata used to customize AI questions generation</p>
+      </div>
+
+      <!-- Save Indicator Alert -->
+      <div *ngIf="saveSuccess()" class="p-3 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs rounded-xl flex items-center gap-2 animate-fadeIn select-none">
+        <span>✔</span>
+        <span>Profile details saved successfully!</span>
+      </div>
+
+      <form (ngSubmit)="saveProfile()" class="space-y-4 relative z-10">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Name -->
+          <div class="space-y-1.5">
+            <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Display Name</label>
+            <input
+              type="text"
+              [(ngModel)]="profileName"
+              name="name"
+              class="w-full px-3 py-2 bg-slate-950 border border-slate-850 focus:border-cyan-500 rounded-xl text-xs text-white outline-none"
+            />
+          </div>
+
+          <!-- Email -->
+          <div class="space-y-1.5">
+            <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Email Address</label>
+            <input
+              type="email"
+              [(ngModel)]="profileEmail"
+              name="email"
+              class="w-full px-3 py-2 bg-slate-950 border border-slate-850 focus:border-cyan-500 rounded-xl text-xs text-slate-450 outline-none"
+              disabled
+            />
+          </div>
+
+          <!-- University -->
+          <div class="space-y-1.5">
+            <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">University / College</label>
+            <input
+              type="text"
+              [(ngModel)]="university"
+              name="uni"
+              class="w-full px-3 py-2 bg-slate-950 border border-slate-850 focus:border-cyan-500 rounded-xl text-xs text-white outline-none"
+            />
+          </div>
+
+          <!-- Experience level -->
+          <div class="space-y-1.5">
+            <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Experience Level</label>
+            <select
+              [(ngModel)]="experienceLevel"
+              name="exp"
+              class="w-full px-3 py-2 bg-slate-950 border border-slate-850 focus:border-cyan-500 rounded-xl text-xs text-white outline-none cursor-pointer"
+            >
+              <option>Entry Level (0-2 yrs)</option>
+              <option>Mid Level (2-5 yrs)</option>
+              <option>Senior Level (5+ yrs)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Preferred Roles -->
+        <div class="space-y-1.5">
+          <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Preferred Job Roles</label>
+          <input
+            type="text"
+            [(ngModel)]="preferredRoles"
+            name="roles"
+            class="w-full px-3 py-2 bg-slate-950 border border-slate-850 focus:border-cyan-500 rounded-xl text-xs text-white outline-none"
+          />
+        </div>
+
+        <!-- Preferred Companies -->
+        <div class="space-y-1.5">
+          <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Preferred Companies</label>
+          <input
+            type="text"
+            [(ngModel)]="preferredCompanies"
+            name="companies"
+            class="w-full px-3 py-2 bg-slate-950 border border-slate-850 focus:border-cyan-500 rounded-xl text-xs text-white outline-none"
+          />
+        </div>
+
+        <!-- Skills list tags -->
+        <div class="space-y-1.5">
+          <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Core Technical Skills</label>
+          <input
+            type="text"
+            [(ngModel)]="skillsText"
+            name="skills"
+            class="w-full px-3 py-2 bg-slate-950 border border-slate-850 focus:border-cyan-500 rounded-xl text-xs text-white outline-none"
+          />
+        </div>
+
+        <!-- Save button -->
+        <div class="pt-4 border-t border-slate-850 flex justify-end">
+          <button
+            type="submit"
+            [disabled]="isSaving()"
+            class="px-6 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs transition-all shadow-md cursor-pointer disabled:opacity-50"
+          >
+            <span *ngIf="!isSaving()">Save Profile Details</span>
+            <span *ngIf="isSaving()" class="flex items-center gap-1.5">
+              <svg class="animate-spin h-3.5 w-3.5 text-slate-950" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg>
+              <span>Saving...</span>
+            </span>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Right: Milestone Badges Achievements (4 Columns) -->
+    <div class="xl:col-span-4 p-6 rounded-2xl bg-slate-900/80 border border-slate-800/80 backdrop-blur-xl shadow-lg space-y-4">
+      <div>
+        <h3 class="text-xs font-bold text-white uppercase tracking-wider">Milestone Badges</h3>
+        <p class="text-[10px] text-slate-400 font-light">Track achievements unlocked during interview prep</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 pt-1">
+        <div
+          *ngFor="let badge of achievements"
+          [ngClass]="{
+            'border-cyan-500/20 bg-slate-950/60 opacity-100': badge.unlocked,
+            'border-slate-850 bg-slate-950/20 opacity-40': !badge.unlocked
+          }"
+          class="p-3.5 rounded-xl border flex flex-col items-center text-center gap-2 relative group hover:border-slate-700/80 transition-all select-none"
+        >
+          <!-- Status icon overlay -->
+          <span *ngIf="!badge.unlocked" class="absolute top-1.5 right-1.5 text-[8px] font-bold text-slate-500">LOCKED</span>
+          <span *ngIf="badge.unlocked" class="absolute top-1.5 right-1.5 text-[7px] font-bold text-emerald-400">UNLOCKED</span>
+
+          <div class="w-10 h-10 rounded-full bg-slate-900 border border-slate-850 flex items-center justify-center text-base shadow-sm group-hover:scale-105 transition-transform">
+            {{ badge.emoji }}
+          </div>
+          <div>
+            <p class="text-[10px] font-bold text-slate-200">{{ badge.title }}</p>
+            <p class="text-[8px] text-slate-500 font-light mt-0.5">{{ badge.desc }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: SYSTEM CONFIGURATION SETTINGS -->
+  <div [class.hidden]="activeTab() !== 'settings'" class="max-w-3xl mx-auto p-6 rounded-2xl bg-slate-900/80 border border-slate-800/80 backdrop-blur-xl shadow-xl space-y-6 relative overflow-hidden animate-fadeIn">
+    <!-- Ambient glow -->
+    <div class="absolute -top-16 -right-16 w-36 h-36 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div>
+      <h2 class="text-sm font-bold text-white uppercase tracking-wider">System Settings</h2>
+      <p class="text-[11px] text-slate-400 font-light">Calibrate workspace controls, notification triggers, and active themes</p>
+    </div>
+
+    <div class="space-y-4 pt-1 relative z-10 text-xs">
+      
+      <!-- Theme Switcher option (Mounts ThemeToggleComponent!) -->
+      <div class="p-4 bg-slate-950/60 border border-slate-850 rounded-xl flex items-center justify-between gap-4">
+        <div>
+          <h3 class="text-xs font-bold text-slate-200">Animated System Theme</h3>
+          <p class="text-[9px] text-slate-500">Toggle day/night animation wipes</p>
+        </div>
+        
+        <!-- Premium Theme switch mount -->
+        <app-theme-toggle></app-theme-toggle>
+      </div>
+
+      <!-- Notifications -->
+      <div class="p-4 bg-slate-950/60 border border-slate-850 rounded-xl space-y-3">
+        <h3 class="text-xs font-bold text-slate-200 border-b border-slate-900 pb-1.5">Notification Triggers</h3>
+        
+        <div class="space-y-2">
+          <label class="flex items-center gap-2.5 text-slate-350 cursor-pointer select-none">
+            <input type="checkbox" [(ngModel)]="notifyEmail" class="w-3.5 h-3.5 accent-cyan-500 bg-slate-900 border-slate-800 rounded" />
+            <span>Receive weekly summary analytics report emails</span>
+          </label>
+
+          <label class="flex items-center gap-2.5 text-slate-350 cursor-pointer select-none">
+            <input type="checkbox" [(ngModel)]="notifyPush" class="w-3.5 h-3.5 accent-cyan-500 bg-slate-900 border-slate-800 rounded" />
+            <span>Enable in-browser audio checks and recommendations push alerts</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Language selector -->
+      <div class="p-4 bg-slate-950/60 border border-slate-850 rounded-xl flex items-center justify-between gap-4">
+        <div>
+          <h3 class="text-xs font-bold text-slate-200">System Language</h3>
+          <p class="text-[9px] text-slate-500">Select language model defaults</p>
+        </div>
+
+        <select
+          [(ngModel)]="systemLanguage"
+          class="px-3 py-1.5 bg-slate-900 border border-slate-800 rounded-lg text-slate-200 outline-none w-36 cursor-pointer"
+        >
+          <option>English</option>
+          <option>Hindi</option>
+          <option>Telugu</option>
+        </select>
+      </div>
+
+      <!-- Privacy sharing -->
+      <div class="p-4 bg-slate-950/60 border border-slate-850 rounded-xl flex items-center justify-between gap-4">
+        <div>
+          <h3 class="text-xs font-bold text-slate-200">Public Profile Page</h3>
+          <p class="text-[9px] text-slate-500">Allow employers to search and view your calibration reports</p>
+        </div>
+
+        <label class="relative inline-flex items-center cursor-pointer">
+          <input type="checkbox" [(ngModel)]="isPublicProfile" class="sr-only peer" />
+          <div class="w-9 h-5 bg-slate-850 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-slate-400 after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-cyan-500 peer-checked:after:bg-slate-950"></div>
+        </label>
+      </div>
+
+      <!-- Danger zone: Delete account -->
+      <div class="p-4 rounded-xl border border-rose-500/20 bg-rose-500/5 space-y-3.5">
+        <div>
+          <h3 class="text-xs font-bold text-rose-400">Danger Configuration Zone</h3>
+          <p class="text-[9px] text-rose-500/80 font-light">Irreversible profile actions. Deleting removes history databases.</p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            (click)="triggerDeleteAccount()"
+            class="px-4 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 font-bold text-xs transition-colors cursor-pointer"
+          >
+            Delete Workspace Account
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Account Modal Confirmation Overlay -->
+  <div
+    *ngIf="showDeleteModal()"
+    class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center animate-fadeIn"
+  >
+    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800/80 max-w-md w-full shadow-2xl text-center space-y-4">
+      <div class="w-12 h-12 rounded-full bg-rose-500/10 text-rose-500 flex items-center justify-center mx-auto text-xl font-bold">
+        ⚠️
+      </div>
+
+      <div class="space-y-1">
+        <h3 class="text-sm font-extrabold text-white">Are you absolutely sure?</h3>
+        <p class="text-xs text-slate-400 font-light leading-relaxed">
+          This operation will permanently delete your Spirit AI profile, linked resumes context, and historical interview logs. This action is irreversible.
+        </p>
+      </div>
+
+      <div class="flex gap-2 justify-center pt-2">
+        <button
+          (click)="showDeleteModal.set(false)"
+          class="px-4 py-2 rounded-xl bg-slate-950 border border-slate-800 hover:bg-slate-900 text-slate-300 text-xs font-semibold cursor-pointer"
+        >
+          Cancel
+        </button>
+        <button
+          (click)="confirmDelete()"
+          class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs transition-colors cursor-pointer"
+        >
+          Delete Permanently
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>

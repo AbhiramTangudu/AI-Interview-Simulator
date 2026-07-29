@@ -1,0 +1,31 @@
+# Node modules
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Production builds
+dist/
+client/dist/
+
+# Angular cache files
+.angular/
+client/.angular/
+
+# Environment configurations
+.env
+server/.env
+
+# OS Files
+.DS_Store
+**/.DS_Store
+
+# Editor configurations
+.vscode/
+.idea/
+
+# Local agents and test scripts
+.gemini/
+.agents/
+*.log
+uploads/
+server/uploads/

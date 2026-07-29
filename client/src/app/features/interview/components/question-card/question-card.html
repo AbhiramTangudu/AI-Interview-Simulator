@@ -1,0 +1,60 @@
+<div class="p-6 rounded-3xl bg-slate-900/90 border border-slate-800/80 backdrop-blur-xl shadow-2xl relative overflow-hidden space-y-4">
+  <!-- Glowing Background Orb -->
+  <div class="absolute -top-10 -right-10 w-32 h-32 bg-cyan-500/10 rounded-full blur-2xl pointer-events-none"></div>
+
+  <!-- Question Header Badges -->
+  <div class="flex items-center justify-between relative z-10">
+    <div class="flex items-center gap-2">
+      <span class="px-2.5 py-1 text-[10px] font-bold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 rounded-full">
+        Q{{ question.index }} of 5
+      </span>
+      <span class="px-2.5 py-1 text-[10px] font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 rounded-full">
+        {{ question.category }}
+      </span>
+    </div>
+
+    <!-- Notes Toggle Button -->
+    <button
+      (click)="isNotesOpen.update((v) => !v)"
+      class="text-xs text-slate-400 hover:text-cyan-400 transition-colors flex items-center gap-1 focus:outline-none"
+    >
+      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+      <span>{{ isNotesOpen() ? 'Hide Scratchpad' : 'Open Scratchpad' }}</span>
+    </button>
+  </div>
+
+  <!-- Question Title -->
+  <h2 class="text-lg sm:text-xl font-extrabold text-white tracking-tight relative z-10">
+    {{ question.title }}
+  </h2>
+
+  <!-- Simulated Typing Animation Box -->
+  <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800/80 min-h-[5rem] relative z-10">
+    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+      {{ displayedText() }}<span *ngIf="isTyping()" class="inline-block w-1.5 h-4 bg-cyan-400 ml-0.5 animate-pulse"></span>
+    </p>
+  </div>
+
+  <!-- Key Topics & Hints -->
+  <div class="space-y-2 relative z-10">
+    <span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Key Concepts & Topics</span>
+    <div class="flex flex-wrap gap-1.5">
+      <span
+        *ngFor="let topic of question.keyTopics"
+        class="px-2.5 py-0.5 rounded-lg bg-slate-950 border border-slate-800 text-cyan-300 text-[11px] font-medium"
+      >
+        # {{ topic }}
+      </span>
+    </div>
+  </div>
+
+  <!-- Optional Candidate Scratchpad Drawer -->
+  <div *ngIf="isNotesOpen()" class="pt-3 border-t border-slate-800/80 animate-fadeIn space-y-2">
+    <span class="text-[10px] font-bold text-purple-400 uppercase tracking-widest">Candidate Architecture Scratchpad</span>
+    <textarea
+      placeholder="Type scratchpad notes or pseudo-code outline here..."
+      rows="3"
+      class="w-full p-3 bg-slate-950 border border-slate-800 focus:border-purple-500/80 rounded-xl text-xs text-slate-200 outline-none placeholder-slate-600 resize-none"
+    ></textarea>
+  </div>
+</div>

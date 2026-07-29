@@ -1,0 +1,83 @@
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+  <!-- Chart 1: Left Tab Group -->
+  <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800/80 backdrop-blur-xl shadow-lg relative overflow-hidden flex flex-col justify-between">
+    <!-- Header with tab selectors -->
+    <div class="flex items-center justify-between mb-4 border-b border-slate-800/60 pb-3">
+      <div class="flex gap-4">
+        <button
+          (click)="setLeftTab('practice')"
+          [ngClass]="activeLeftTab() === 'practice' ? 'text-cyan-400 border-cyan-500' : 'text-slate-400 border-transparent hover:text-slate-200'"
+          class="pb-1.5 border-b-2 text-xs font-bold transition-all focus:outline-none cursor-pointer"
+        >
+          📈 Weekly Practice
+        </button>
+        <button
+          (click)="setLeftTab('ats')"
+          [ngClass]="activeLeftTab() === 'ats' ? 'text-purple-400 border-purple-500' : 'text-slate-400 border-transparent hover:text-slate-200'"
+          class="pb-1.5 border-b-2 text-xs font-bold transition-all focus:outline-none cursor-pointer"
+        >
+          📄 Resume ATS Trend
+        </button>
+      </div>
+
+      <span
+        *ngIf="activeLeftTab() === 'practice'"
+        class="px-2 py-0.5 text-[9px] font-bold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 rounded-full"
+      >
+        18.2 Hours Total
+      </span>
+      <span
+        *ngIf="activeLeftTab() === 'ats'"
+        class="px-2 py-0.5 text-[9px] font-bold bg-purple-500/10 text-purple-400 border border-purple-500/20 rounded-full"
+      >
+        Peak 89%
+      </span>
+    </div>
+
+    <!-- Canvas Wrapper -->
+    <div class="h-64 relative w-full pt-1">
+      <canvas #practiceCanvas></canvas>
+    </div>
+  </div>
+
+  <!-- Chart 2: Right Tab Group -->
+  <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800/80 backdrop-blur-xl shadow-lg relative overflow-hidden flex flex-col justify-between">
+    <!-- Header with tab selectors -->
+    <div class="flex items-center justify-between mb-4 border-b border-slate-800/60 pb-3">
+      <div class="flex gap-4">
+        <button
+          (click)="setRightTab('interview')"
+          [ngClass]="activeRightTab() === 'interview' ? 'text-indigo-400 border-indigo-500' : 'text-slate-400 border-transparent hover:text-slate-200'"
+          class="pb-1.5 border-b-2 text-xs font-bold transition-all focus:outline-none cursor-pointer"
+        >
+          📊 Interview Progress
+        </button>
+        <button
+          (click)="setRightTab('confidence')"
+          [ngClass]="activeRightTab() === 'confidence' ? 'text-emerald-400 border-emerald-500' : 'text-slate-400 border-transparent hover:text-slate-200'"
+          class="pb-1.5 border-b-2 text-xs font-bold transition-all focus:outline-none cursor-pointer"
+        >
+          🎙️ Confidence Trend
+        </button>
+      </div>
+
+      <span
+        *ngIf="activeRightTab() === 'interview'"
+        class="px-2 py-0.5 text-[9px] font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 rounded-full"
+      >
+        Avg 91.4%
+      </span>
+      <span
+        *ngIf="activeRightTab() === 'confidence'"
+        class="px-2 py-0.5 text-[9px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full"
+      >
+        Current 87%
+      </span>
+    </div>
+
+    <!-- Canvas Wrapper -->
+    <div class="h-64 relative w-full pt-1">
+      <canvas #scoreCanvas></canvas>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,63 @@
+<div class="p-5 rounded-3xl bg-slate-900/90 border border-slate-800/80 backdrop-blur-xl shadow-2xl flex flex-col justify-between h-[360px] relative overflow-hidden">
+  <!-- Header -->
+  <div class="flex items-center justify-between pb-3 border-b border-slate-800/80">
+    <div class="flex items-center gap-2">
+      <div class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></div>
+      <h3 class="text-xs font-bold text-white uppercase tracking-wider">Live Speech Transcription & Dialogue</h3>
+    </div>
+    <button
+      (click)="sendSampleAnswer()"
+      class="text-[10px] text-cyan-400 hover:text-cyan-300 font-semibold border border-cyan-500/20 px-2 py-0.5 rounded-full hover:bg-cyan-500/10 transition-colors"
+    >
+      + Insert Sample Answer
+    </button>
+  </div>
+
+  <!-- Messages Scrollable Trajectory -->
+  <div class="flex-1 overflow-y-auto py-3 space-y-3 custom-scrollbar pr-1">
+    <div
+      *ngFor="let msg of interviewService.transcripts()"
+      [ngClass]="{
+        'items-start': msg.sender === 'AI_INTERVIEWER',
+        'items-end': msg.sender === 'CANDIDATE'
+      }"
+      class="flex flex-col gap-1 text-xs"
+    >
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-[10px]" [ngClass]="{ 'text-cyan-400': msg.sender === 'AI_INTERVIEWER', 'text-purple-400': msg.sender === 'CANDIDATE' }">
+          {{ msg.speakerName }}
+        </span>
+        <span class="text-[9px] text-slate-500">{{ msg.timestamp }}</span>
+      </div>
+
+      <div
+        [ngClass]="{
+          'bg-slate-950/90 border-cyan-500/30 text-slate-200 rounded-2xl rounded-tl-none': msg.sender === 'AI_INTERVIEWER',
+          'bg-purple-950/30 border-purple-500/30 text-purple-100 rounded-2xl rounded-tr-none': msg.sender === 'CANDIDATE'
+        }"
+        class="p-3 border leading-relaxed max-w-[90%] shadow-sm"
+      >
+        {{ msg.text }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Voice Input Bar -->
+  <div class="pt-3 border-t border-slate-800/80 flex items-center gap-2">
+    <input
+      type="text"
+      [ngModel]="inputSpeechText()"
+      (ngModelChange)="inputSpeechText.set($event)"
+      (keyup.enter)="sendMockAnswer()"
+      placeholder="Type candidate response or speak into microphone..."
+      class="flex-1 px-3.5 py-2 bg-slate-950 border border-slate-800 focus:border-cyan-500/80 rounded-xl text-xs text-white outline-none placeholder-slate-500"
+    />
+    <button
+      (click)="sendMockAnswer()"
+      class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs transition-colors flex items-center gap-1 shadow-sm"
+    >
+      <span>Submit</span>
+      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+    </button>
+  </div>
+</div>

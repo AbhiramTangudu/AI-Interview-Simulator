@@ -1,0 +1,206 @@
+<div
+  *ngIf="resumeService.activeResume() as file"
+  [ngClass]="{ 'fixed inset-4 z-50 bg-slate-950/95 border-slate-800': isFullscreen() }"
+  class="p-4 sm:p-5 rounded-2xl bg-slate-900/85 border border-slate-800/80 backdrop-blur-xl shadow-xl flex flex-col gap-4 relative overflow-hidden group transition-all duration-300"
+>
+  <!-- Background Ambient Glow -->
+  <div class="absolute -top-12 -right-12 w-32 h-32 bg-cyan-500/10 rounded-full blur-2xl pointer-events-none"></div>
+
+  <!-- Top Action & View Toolbar -->
+  <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 border-b border-slate-800/60 pb-4 relative z-10">
+    <!-- File Details -->
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="w-10 h-10 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 flex items-center justify-center flex-shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+        </svg>
+      </div>
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <h4 class="text-xs sm:text-sm font-bold text-white truncate max-w-[200px] sm:max-w-xs">{{ file.name }}</h4>
+          <span class="px-2 py-0.5 text-[9px] font-bold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 rounded-full">Active CV</span>
+        </div>
+        <p class="text-[10px] text-slate-400">
+          Size: <span class="text-slate-300 font-medium">{{ file.size }}</span> • Uploaded: <span class="text-slate-300 font-medium">{{ file.uploadDate }}</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- Center: Interactive Controls -->
+    <div class="flex flex-wrap items-center gap-3 bg-slate-950/80 border border-slate-800 px-3 py-1.5 rounded-xl justify-center sm:justify-start">
+      <!-- Zoom Out -->
+      <button (click)="zoomOut()" class="p-1.5 text-slate-400 hover:text-white rounded hover:bg-slate-900 transition-colors focus:outline-none" title="Zoom Out">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"/></svg>
+      </button>
+      <span class="text-[11px] font-mono text-slate-300 font-semibold min-w-[34px] text-center">{{ zoomLevel() }}%</span>
+      <!-- Zoom In -->
+      <button (click)="zoomIn()" class="p-1.5 text-slate-400 hover:text-white rounded hover:bg-slate-900 transition-colors focus:outline-none" title="Zoom In">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+      </button>
+
+      <span class="w-[1px] h-3 bg-slate-800"></span>
+
+      <!-- Fit Width -->
+      <button (click)="fitWidth()" class="text-[10px] font-bold text-slate-400 hover:text-cyan-400 transition-colors cursor-pointer" title="Fit to 100%">
+        FIT
+      </button>
+
+      <span class="w-[1px] h-3 bg-slate-800"></span>
+
+      <!-- Page Controls -->
+      <div class="flex items-center gap-2">
+        <button (click)="prevPage()" [disabled]="currentPage() === 1" class="p-1 text-slate-400 hover:text-white disabled:opacity-30 disabled:pointer-events-none rounded hover:bg-slate-900 transition-colors" title="Previous Page">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <span class="text-[10px] text-slate-300 font-bold font-mono">Page {{ currentPage() }} of {{ totalPages() }}</span>
+        <button (click)="nextPage()" [disabled]="currentPage() === totalPages()" class="p-1 text-slate-400 hover:text-white disabled:opacity-30 disabled:pointer-events-none rounded hover:bg-slate-900 transition-colors" title="Next Page">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Right Controls: Replace & Fullscreen -->
+    <div class="flex items-center gap-2 justify-end">
+      <!-- Fullscreen Toggle -->
+      <button (click)="toggleFullscreen()" class="p-2 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-xl transition-colors cursor-pointer" title="Toggle Fullscreen">
+        <svg *ngIf="!isFullscreen()" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+        <svg *ngIf="isFullscreen()" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 14h6m0 0v6m0-6L3 21m17-7h-6m0 0v6m0-6l7 7"/></svg>
+      </button>
+
+      <input #replaceInput type="file" accept=".pdf,.doc,.docx" (change)="onFileSelected($event)" class="hidden" />
+
+      <button (click)="replaceInput.click()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer">
+        <svg class="w-3.5 h-3.5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        <span>Replace</span>
+      </button>
+
+      <button (click)="removeFile()" class="px-3 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+        <span>Remove</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Document Viewport Sheet Canvas -->
+  <div class="h-[520px] overflow-auto bg-slate-950/60 p-6 rounded-xl flex justify-center items-start border border-slate-900/60 custom-scrollbar select-text relative">
+    <div
+      [style.transform]="'scale(' + (zoomLevel() / 100) + ')'"
+      class="w-[480px] min-h-[580px] bg-white rounded shadow-2xl p-8 text-slate-800 transition-all duration-300 transform origin-top flex flex-col justify-between"
+    >
+      <!-- Page 1 Content: Bio Summary & Info -->
+      <div *ngIf="currentPage() === 1" class="space-y-4 text-left animate-fadeIn">
+        <div class="text-center border-b pb-3 border-slate-200">
+          <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Abhiram Tangudu</h2>
+          <p class="text-[10px] text-slate-500 tracking-wide mt-1">
+            New York, NY • abhiram&#64;test.com • linkedin.com/in/abhiram
+          </p>
+        </div>
+
+        <div class="space-y-1">
+          <h3 class="text-xs font-bold text-cyan-600 uppercase tracking-widest">Professional Summary</h3>
+          <p class="text-[10px] text-slate-600 leading-normal font-light">
+            Highly motivated Software Engineer with 3+ years of developer experience crafting high-fidelity Angular templates, building scalable RESTful endpoints, and writing optimized data logic pipelines. Proven history of optimizing web latency and deploying enterprise mock platforms.
+          </p>
+        </div>
+
+        <div class="space-y-1">
+          <h3 class="text-xs font-bold text-cyan-600 uppercase tracking-widest">Education</h3>
+          <div class="flex justify-between items-baseline text-[10px]">
+            <strong class="text-slate-800">B.Tech in Computer Science & Engineering</strong>
+            <span class="text-slate-500 font-medium">GPA: 3.8/4.0</span>
+          </div>
+          <p class="text-[9px] text-slate-500 italic">State University of Technology &bull; Graduated May 2025</p>
+        </div>
+
+        <div class="space-y-1.5">
+          <h3 class="text-xs font-bold text-cyan-600 uppercase tracking-widest">Core Highlights</h3>
+          <ul class="list-disc list-inside text-[10px] text-slate-600 space-y-1 pl-1">
+            <li>Excelled in dynamic client state management architectures.</li>
+            <li>Practiced scalable backend design using Node.js & MongoDB schemas.</li>
+            <li>Maintained strict code quality pipelines and test assertions.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Page 2 Content: Work Experience -->
+      <div *ngIf="currentPage() === 2" class="space-y-4 text-left animate-fadeIn">
+        <div class="border-b pb-2 border-slate-200">
+          <h3 class="text-xs font-bold text-cyan-600 uppercase tracking-widest">Work Experience</h3>
+        </div>
+
+        <!-- Role 1 -->
+        <div class="space-y-1">
+          <div class="flex justify-between items-baseline text-[10px]">
+            <strong class="text-slate-800">Full Stack Software Engineer (Contractor)</strong>
+            <span class="text-slate-500 font-mono text-[9px]">2025 - Present</span>
+          </div>
+          <p class="text-[9px] text-slate-500 italic">Vercel Inc. &bull; Remote</p>
+          <ul class="list-disc list-inside text-[9.5px] text-slate-600 space-y-1 pl-1">
+            <li>Re-engineered serverless build output caching, cutting build deployment latency by 28%.</li>
+            <li>Constructed clean, reusable custom UI components in Angular, boosting layout fidelity.</li>
+            <li>Collaborated with design stakeholders to enforce strict accessibility guidelines.</li>
+          </ul>
+        </div>
+
+        <!-- Role 2 -->
+        <div class="space-y-1">
+          <div class="flex justify-between items-baseline text-[10px]">
+            <strong class="text-slate-800">Software Developer Intern</strong>
+            <span class="text-slate-500 font-mono text-[9px]">Summer 2024</span>
+          </div>
+          <p class="text-[9px] text-slate-500 italic">Google Cloud Platform &bull; Sunnyvale, CA</p>
+          <ul class="list-disc list-inside text-[9.5px] text-slate-600 space-y-1 pl-1">
+            <li>Maintained internal telemetry boards mapping cloud performance analytics.</li>
+            <li>Reduced query resolution speeds by 15% using Redis caching and pipeline indexing.</li>
+            <li>Debugged express microservice hooks and verified JWT authentication tokens.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Page 3 Content: Projects & Tech Skills -->
+      <div *ngIf="currentPage() === 3" class="space-y-4 text-left animate-fadeIn">
+        <div class="border-b pb-2 border-slate-200">
+          <h3 class="text-xs font-bold text-cyan-600 uppercase tracking-widest">Projects & Achievements</h3>
+        </div>
+
+        <!-- Project 1 -->
+        <div class="space-y-1">
+          <div class="flex justify-between items-baseline text-[10px]">
+            <strong class="text-slate-800">Spirit AI - Mock Interview Room Platform</strong>
+            <span class="text-slate-400 font-mono text-[9px]">Project Link</span>
+          </div>
+          <p class="text-[9.5px] text-slate-600 leading-normal">
+            Built an AI-calibrated client dashboard tracking candidate speaking indexes, camera eye contact alignment, and live code evaluations. Reduced layout flash using head theme injection scripts.
+          </p>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="space-y-1">
+          <div class="flex justify-between items-baseline text-[10px]">
+            <strong class="text-slate-800">ATS Resume Optimizer Widget</strong>
+            <span class="text-slate-400 font-mono text-[9px]">GitHub Repository</span>
+          </div>
+          <p class="text-[9.5px] text-slate-600 leading-normal">
+            Constructed a document scanner scoring structure displaying missing technical keywords and matching skills chips dynamically.
+          </p>
+        </div>
+
+        <!-- Technical Skills -->
+        <div class="space-y-1.5 pt-2">
+          <h3 class="text-xs font-bold text-cyan-600 uppercase tracking-widest">Technical Competencies</h3>
+          <div class="grid grid-cols-2 gap-2 text-[9.5px] text-slate-600 pl-1">
+            <div><strong>Languages:</strong> TypeScript, JavaScript, SQL</div>
+            <div><strong>Frameworks:</strong> Angular, React, Express.js</div>
+            <div><strong>Databases:</strong> MongoDB, PostgreSQL, Redis</div>
+            <div><strong>DevOps:</strong> Git, Docker, GCP Cloud</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Page Number -->
+      <div class="text-center text-[9px] text-slate-400 border-t pt-2 border-slate-100 mt-4">
+        Page {{ currentPage() }} of {{ totalPages() }}
+      </div>
+    </div>
+  </div>
+</div>

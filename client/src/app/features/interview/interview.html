@@ -1,0 +1,9 @@
+<div class="py-2">
+  <app-interview-setup *ngIf="interviewService.currentStep() === 'SETUP'"></app-interview-setup>
+
+  <app-interview-instructions *ngIf="interviewService.currentStep() === 'INSTRUCTIONS'"></app-interview-instructions>
+
+  <app-interview-permission *ngIf="interviewService.currentStep() === 'PERMISSIONS'"></app-interview-permission>
+
+  <app-interview-live *ngIf="interviewService.currentStep() === 'LIVE'"></app-interview-live>
+</div>

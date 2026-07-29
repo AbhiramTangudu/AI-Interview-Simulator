@@ -1,0 +1,68 @@
+<div
+  (click)="onToggle($event)"
+  (keydown)="onKeyDown($event)"
+  tabindex="0"
+  role="button"
+  [attr.aria-label]="themeService.isDarkMode() ? 'Switch to light theme' : 'Switch to dark theme'"
+  [ngClass]="themeService.isDarkMode() ? 'dark-bg' : 'light-bg'"
+  class="theme-toggle-container focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 outline-none"
+>
+  <!-- Background Clouds (Light Mode) -->
+  <div class="clouds-wrapper" [ngClass]="{ 'active': !themeService.isDarkMode() }">
+    <svg class="cloud cloud-1" viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg">
+      <path d="M19.5 8a5.5 5.5 0 0 1-5.5 5.5H7A6 6 0 0 1 7 1.5c1.47 0 2.82.53 3.86 1.4A5.5 5.5 0 0 1 19.5 8Z" fill="rgba(255, 255, 255, 0.75)"/>
+    </svg>
+    <svg class="cloud cloud-2" viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg">
+      <path d="M19.5 8a5.5 5.5 0 0 1-5.5 5.5H7A6 6 0 0 1 7 1.5c1.47 0 2.82.53 3.86 1.4A5.5 5.5 0 0 1 19.5 8Z" fill="rgba(255, 255, 255, 0.9)"/>
+    </svg>
+  </div>
+
+  <!-- Background Stars (Dark Mode) -->
+  <div class="stars-wrapper" [ngClass]="{ 'active': themeService.isDarkMode() }">
+    <div class="star star-1"></div>
+    <div class="star star-2"></div>
+    <div class="star star-3"></div>
+  </div>
+
+  <!-- Sliding Thumb Knob -->
+  <div
+    class="theme-toggle-thumb"
+    [ngClass]="{ 'dark-thumb': themeService.isDarkMode() }"
+  >
+    <!-- Sun (Light Mode Icon) -->
+    <svg
+      *ngIf="!themeService.isDarkMode()"
+      class="sun-icon animate-popIn"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <circle cx="12" cy="12" r="5" fill="#f59e0b" stroke="#f59e0b" />
+      <line x1="12" y1="1" x2="12" y2="3" stroke="#f59e0b" />
+      <line x1="12" y1="21" x2="12" y2="23" stroke="#f59e0b" />
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" stroke="#f59e0b" />
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" stroke="#f59e0b" />
+      <line x1="1" y1="12" x2="3" y2="12" stroke="#f59e0b" />
+      <line x1="21" y1="12" x2="23" y2="12" stroke="#f59e0b" />
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" stroke="#f59e0b" />
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" stroke="#f59e0b" />
+    </svg>
+
+    <!-- Crescent Moon (Dark Mode Icon) -->
+    <svg
+      *ngIf="themeService.isDarkMode()"
+      class="moon-icon animate-popIn"
+      viewBox="0 0 24 24"
+      fill="#e2e8f0"
+      stroke="#cbd5e1"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+    </svg>
+  </div>
+</div>

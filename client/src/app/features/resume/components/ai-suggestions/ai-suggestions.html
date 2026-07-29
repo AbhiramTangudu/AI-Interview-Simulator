@@ -1,0 +1,63 @@
+<div class="p-6 rounded-2xl bg-gradient-to-br from-slate-900/90 via-slate-900/70 to-indigo-950/40 border border-slate-800/80 backdrop-blur-xl shadow-lg space-y-4">
+  <!-- Header -->
+  <div class="flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+      </div>
+      <div>
+        <h3 class="text-base font-bold text-white tracking-tight">AI Resume Improvement Action Plan</h3>
+        <p class="text-xs text-slate-400">Actionable recommendations to boost your ATS match score to 95%+</p>
+      </div>
+    </div>
+
+    <span class="px-2.5 py-1 text-xs font-bold text-cyan-400 bg-cyan-500/10 border border-cyan-500/20 rounded-full">
+      {{ resumeService.aiSuggestions().length }} Action Items
+    </span>
+  </div>
+
+  <!-- Recommendations Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+    <div
+      *ngFor="let item of resumeService.aiSuggestions()"
+      class="p-4 rounded-xl bg-slate-950/70 border border-slate-800/80 hover:border-cyan-500/40 transition-all duration-300 flex flex-col justify-between space-y-3 group"
+    >
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <div class="w-7 h-7 rounded-lg bg-slate-900 border border-slate-800 text-cyan-400 flex items-center justify-center">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" [attr.d]="item.icon"/>
+              </svg>
+            </div>
+            <span class="text-[11px] font-bold text-cyan-400 uppercase tracking-wider">{{ item.category }}</span>
+          </div>
+
+          <span
+            [ngClass]="{
+              'bg-rose-500/10 text-rose-400 border-rose-500/20': item.severity === 'High',
+              'bg-amber-500/10 text-amber-400 border-amber-500/20': item.severity === 'Medium',
+              'bg-cyan-500/10 text-cyan-400 border-cyan-500/20': item.severity === 'Low'
+            }"
+            class="px-2 py-0.5 text-[10px] font-semibold border rounded-md"
+          >
+            {{ item.severity }} Severity
+          </span>
+        </div>
+
+        <h4 class="font-bold text-white text-xs group-hover:text-cyan-300 transition-colors">
+          {{ item.title }}
+        </h4>
+        <p class="text-xs text-slate-400 leading-relaxed">{{ item.description }}</p>
+      </div>
+
+      <div class="pt-2 border-t border-slate-800/60 flex items-center justify-between text-xs">
+        <span class="text-[11px] text-slate-500">Suggested by Spirit AI Engine</span>
+        <button class="text-cyan-400 hover:text-cyan-300 font-semibold text-[11px] flex items-center gap-1 hover:underline focus:outline-none">
+          <span>Apply Fix</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

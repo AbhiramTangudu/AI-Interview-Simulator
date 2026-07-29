@@ -1,0 +1,4 @@
+/* QuickActions Styles */
+.hover\:-translate-y-1:hover {
+  transform: translateY(-4px);
+}

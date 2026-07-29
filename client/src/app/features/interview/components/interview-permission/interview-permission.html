@@ -1,0 +1,106 @@
+<div class="max-w-4xl mx-auto space-y-8 animate-fadeIn">
+  <!-- Header -->
+  <div class="text-center space-y-2">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 text-xs font-semibold">
+      <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+      <span>Step 3 of 4 • Hardware Check</span>
+    </div>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+      Webcam & Microphone Verification
+    </h1>
+    <p class="text-xs sm:text-sm text-slate-400 max-w-lg mx-auto">
+      Verify your camera preview and microphone audio levels before stepping into the AI interview room.
+    </p>
+  </div>
+
+  <!-- Hardware Container Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+    <!-- Camera Preview Card (7 Cols) -->
+    <div class="md:col-span-7 p-6 rounded-3xl bg-slate-900/80 border border-slate-800/80 backdrop-blur-xl shadow-2xl space-y-4 flex flex-col justify-between">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-bold text-white flex items-center gap-2">
+          <span>Webcam Video Feed</span>
+          <span class="px-2 py-0.5 text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full">1080p 60FPS</span>
+        </h3>
+        <span class="text-xs text-slate-400">Mock Video Active</span>
+      </div>
+
+      <!-- Mock Video Screen -->
+      <div class="w-full h-56 rounded-2xl bg-slate-950 border border-slate-800 relative overflow-hidden flex items-center justify-center group shadow-inner">
+        <!-- Grid Lines Overlay -->
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:2rem_2rem] opacity-30"></div>
+
+        <!-- Candidate Avatar Graphic -->
+        <div class="relative z-10 flex flex-col items-center gap-3 text-center">
+          <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-cyan-500 to-indigo-600 p-[2px] shadow-xl shadow-cyan-500/20">
+            <img
+              src="https://api.dicebear.com/7.x/avataaars/svg?seed=Abhiram"
+              alt="Candidate Preview"
+              class="w-full h-full rounded-full bg-slate-900 object-cover"
+            />
+          </div>
+          <div>
+            <span class="text-xs font-bold text-white">Abhiram (Candidate)</span>
+            <p class="text-[10px] text-cyan-400">Face Mesh & Eye Tracking Ready</p>
+          </div>
+        </div>
+
+        <!-- Corner Frame Indicators -->
+        <div class="absolute top-3 left-3 w-4 h-4 border-t-2 border-l-2 border-cyan-400"></div>
+        <div class="absolute top-3 right-3 w-4 h-4 border-t-2 border-r-2 border-cyan-400"></div>
+        <div class="absolute bottom-3 left-3 w-4 h-4 border-b-2 border-l-2 border-cyan-400"></div>
+        <div class="absolute bottom-3 right-3 w-4 h-4 border-b-2 border-r-2 border-cyan-400"></div>
+      </div>
+    </div>
+
+    <!-- Microphone & Status Card (5 Cols) -->
+    <div class="md:col-span-5 p-6 rounded-3xl bg-slate-900/80 border border-slate-800/80 backdrop-blur-xl shadow-2xl space-y-6 flex flex-col justify-between">
+      <div class="space-y-4">
+        <h3 class="text-sm font-bold text-white">Microphone & Speech Meter</h3>
+
+        <!-- Audio Spectrum Visualizer -->
+        <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-3">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-slate-400 font-medium">Input Level</span>
+            <span class="text-cyan-400 font-bold">Good (-12 dB)</span>
+          </div>
+
+          <!-- Pulsing Frequency Bars -->
+          <div class="flex items-center justify-center gap-1.5 h-12">
+            <div class="w-2 bg-cyan-400 rounded-full animate-bounce h-6" style="animation-delay: 0.1s"></div>
+            <div class="w-2 bg-indigo-400 rounded-full animate-bounce h-10" style="animation-delay: 0.2s"></div>
+            <div class="w-2 bg-purple-400 rounded-full animate-bounce h-8" style="animation-delay: 0.3s"></div>
+            <div class="w-2 bg-cyan-400 rounded-full animate-bounce h-12" style="animation-delay: 0.15s"></div>
+            <div class="w-2 bg-emerald-400 rounded-full animate-bounce h-7" style="animation-delay: 0.25s"></div>
+            <div class="w-2 bg-indigo-400 rounded-full animate-bounce h-9" style="animation-delay: 0.4s"></div>
+          </div>
+
+          <button
+            (click)="testMic()"
+            class="w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5"
+          >
+            <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+            <span>{{ isTestingAudio() ? 'Testing Microphone...' : 'Test Audio Input' }}</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Enter Room CTA -->
+      <div class="space-y-3 pt-2">
+        <button
+          (click)="onEnterRoom()"
+          class="w-full py-4 rounded-2xl bg-gradient-to-r from-cyan-500 via-indigo-500 to-purple-600 hover:from-cyan-400 hover:via-indigo-400 hover:to-purple-500 text-white font-extrabold text-sm shadow-xl shadow-cyan-500/25 hover:shadow-cyan-500/40 transition-all duration-300 flex items-center justify-center gap-2"
+        >
+          <span>Enter Live Interview Room 🚀</span>
+        </button>
+
+        <button
+          (click)="onBack()"
+          class="w-full py-2 text-xs text-slate-400 hover:text-white transition-colors"
+        >
+          ← Back to Guidelines
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

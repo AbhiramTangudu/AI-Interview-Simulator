@@ -1,0 +1,26 @@
+{
+  "name": "spirit-ai",
+  "version": "1.0.0",
+  "description": "Spirit AI – AI Interview Simulator Monorepo",
+  "main": "server/server.js",
+  "scripts": {
+    "dev": "concurrently -k -p \"[{name}]\" -n \"SERVER,CLIENT\" -c \"cyan,magenta\" \"npm run dev --prefix server\" \"npm start --prefix client\"",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm start --prefix client",
+    "build:client": "npm run build --prefix client"
+  },
+  "keywords": [
+    "spirit-ai",
+    "interview-simulator",
+    "mean-stack"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "dependencies": {
+    "mongodb": "^7.5.0",
+    "multer-storage-cloudinary": "^4.0.0"
+  }
+}
